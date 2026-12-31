@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script src="config.js"></script>
+<script src="gas-shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasil Pemilihan – Voteku</title>
+<style>
+  :root {
+    --hijau-900:#0b3d2a; --hijau-800:#0d5434; --hijau-700:#12633f; --hijau-600:#167a4b;
+    --hijau-300:#7fc79f; --hijau-200:#bfe8cf; --hijau-100:#dff5e6; --lime:#c9f26b;
+    --latar:#f4faf3; --kartu:#fff; --teks:#10231a; --teks-lembut:#3f5a4c; --garis:#b7cfc0; --bahaya:#b3261e; --titik:rgba(18,99,63,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --latar:#0c1812; --kartu:#13261c; --teks:#eaf6ee; --teks-lembut:#a9c5b4; --garis:#2f5340;
+      --hijau-100:#17402b; --hijau-200:#1f5a3c; --bahaya:#ff9f97; --titik:rgba(201,242,107,.10); }
+  }
+  * { box-sizing:border-box; }
+  html.besar { font-size:125%; }
+  body { margin:0; font-family:"Inter","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:1.125rem; line-height:1.6;
+    color:var(--teks); background-color:var(--latar); background-image:radial-gradient(var(--titik) 1.2px, transparent 1.2px);
+    background-size:22px 22px; min-height:100vh; display:flex; flex-direction:column; }
+  [hidden] { display:none !important; }
+  .bungkus { width:100%; max-width:720px; margin:0 auto; padding:0 16px; }
+  :focus-visible { outline:4px solid var(--lime); outline-offset:2px; box-shadow:0 0 0 2px var(--hijau-900); }
+  .lompat { position:absolute; left:-999px; top:0; background:var(--hijau-800); color:#fff; padding:12px 16px; z-index:10; }
+  .lompat:focus { left:8px; top:8px; }
+  .sr-saja { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  .demo { background:#fff4d6; color:#3b2f00; padding:8px 16px; font-size:.95rem; display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .demo select { min-height:40px; padding:4px 10px; border-radius:10px; font:inherit; background:#fff; color:#10231a; }
+
+  header.kop { padding-top:18px; }
+  .kop-baris { display:flex; align-items:center; gap:12px; }
+  .logo { width:56px; height:56px; flex:none; border-radius:50%; object-fit:contain; background:var(--kartu); border:2px solid var(--garis); }
+  .logo-kosong { width:56px; height:56px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--hijau-100); color:var(--hijau-700); border:2px dashed var(--hijau-600); font-weight:700; font-size:.75rem; }
+  .kop-teks p { margin:0; line-height:1.25; }
+  .kop-teks .prov { font-weight:800; text-transform:uppercase; font-size:.95rem; letter-spacing:.02em; }
+  .kop-teks .kel { font-size:1rem; color:var(--teks-lembut); font-weight:600; }
+  .judul-bar { margin-top:16px; background:linear-gradient(135deg,var(--hijau-600),var(--hijau-800)); color:#fff; border-radius:28px; padding:22px 22px 24px; }
+  .judul-bar .kecil { margin:0; color:#e8f8ee; }
+  .judul-bar h1 { margin:2px 0 0; font-size:clamp(1.9rem,7.5vw,2.6rem); line-height:1.1; letter-spacing:-.02em; }
+  .judul-bar h1 .hm { color:var(--lime); }
+  .alat { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .btn { min-height:48px; padding:8px 18px; font:inherit; font-weight:700; border-radius:14px; border:2px solid var(--hijau-700); background:transparent; color:var(--teks); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+  .btn.utama { background:var(--hijau-700); color:#fff; } .btn.utama:hover { background:var(--hijau-800); }
+
+  main { padding-bottom:28px; }
+  .kartu { margin-top:20px; background:var(--kartu); border:2px solid var(--garis); border-radius:26px; padding:22px; }
+  h2 { font-size:1.5rem; line-height:1.25; margin:0 0 10px; } h2:focus { outline:none; }
+  h3 { font-size:1.2rem; margin:22px 0 8px; }
+  p { margin:8px 0; }
+
+  /* Terkunci */
+  .gembok { width:76px; height:76px; border-radius:50%; background:var(--hijau-100); display:grid; place-items:center; margin:0 auto 10px; border:3px solid var(--hijau-600); }
+  .terkunci { text-align:center; }
+  .hitung { font-size:clamp(1.5rem,6vw,2.1rem); font-weight:800; margin:14px 0 4px; color:var(--hijau-700); }
+  @media (prefers-color-scheme: dark) { .hitung { color:var(--lime); } }
+  .catatan { padding:12px 16px; border-radius:16px; border:2px solid var(--hijau-600); background:var(--hijau-100); font-weight:600; text-align:left; }
+
+  /* Ringkasan */
+  .ringkas { font-size:1.3rem; line-height:1.5; margin:0; }
+  .ringkas strong { color:var(--hijau-700); }
+  @media (prefers-color-scheme: dark) { .ringkas strong { color:var(--lime); } }
+  .peringatan { margin-top:14px; padding:12px 16px; border-radius:16px; border:2px solid var(--bahaya); color:var(--bahaya); font-weight:700; }
+  .cocok { margin-top:14px; padding:12px 16px; border-radius:16px; border:2px solid var(--hijau-600); background:var(--hijau-100); font-weight:700; }
+
+  /* Grafik */
+  .grafik { margin:6px 0 0; padding:0; list-style:none; }
+  .grafik li { margin:0 0 18px; }
+  .g-label { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-weight:700; margin-bottom:6px; }
+  .g-label .angka { font-weight:800; }
+  .lencana { display:inline-block; margin-left:8px; padding:1px 10px; border-radius:999px; border:2px solid var(--hijau-700); font-size:.85rem; font-weight:800; }
+  .g-jalur { height:32px; background:var(--latar); border:2px solid var(--garis); border-radius:10px; overflow:hidden; }
+  .g-batang { height:100%; min-width:4px; border-right:3px solid var(--hijau-900); }
+  .pola0 { background:#12633f; }
+  .pola1 { background:repeating-linear-gradient(45deg,#167a4b 0 8px,#bfe8cf 8px 16px); }
+  .pola2 { background:repeating-linear-gradient(90deg,#0b3d2a 0 6px,#7fc79f 6px 12px); }
+  .pola3 { background:radial-gradient(#0b3d2a 2px,#9fd8b7 2.5px) 0 0/10px 10px; }
+  .pola4 { background:repeating-linear-gradient(135deg,#0d5434 0 5px,#dff5e6 5px 10px); }
+  .pola-kosong { background:repeating-linear-gradient(0deg,#8a948e 0 4px,#d7ddd9 4px 8px); }
+  .bantu { color:var(--teks-lembut); font-size:.97rem; }
+
+  .gulir { overflow-x:auto; border:2px solid var(--garis); border-radius:18px; }
+  table { border-collapse:collapse; width:100%; min-width:420px; font-size:1.02rem; }
+  caption { text-align:left; padding:12px 14px 4px; font-weight:700; }
+  th,td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--garis); }
+  td.angka,th.angka { text-align:right; font-variant-numeric:tabular-nums; }
+  thead th { background:var(--hijau-100); }
+  tfoot th,tfoot td { font-weight:800; border-bottom:0; background:var(--hijau-100); }
+
+  .bar-luar { height:18px; background:var(--garis); border-radius:9px; overflow:hidden; margin:10px 0 4px; }
+  .bar-dalam { height:100%; background:var(--hijau-600); }
+
+  .unduh { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  footer { margin-top:auto; background:var(--hijau-800); color:#cfe9da; text-align:center; padding:18px 16px; font-size:.95rem; }
+
+  /* Berita acara: hanya tampil saat cetak */
+  #berita-acara { display:none; }
+  @media print {
+    body.cetak > *:not(#berita-acara) { display:none !important; }
+    body.cetak #berita-acara { display:block; }
+    body { background:#fff !important; color:#000 !important; font-size:12pt; }
+    #berita-acara { padding:0 10mm; font-family:"Times New Roman",serif; line-height:1.5; }
+    #berita-acara h1 { text-align:center; font-size:16pt; margin:0 0 2pt; text-transform:uppercase; }
+    #berita-acara .tengah { text-align:center; margin:0 0 12pt; }
+    #berita-acara table { min-width:0; width:100%; border:1px solid #000; font-size:11pt; }
+    #berita-acara th,#berita-acara td { border:1px solid #000; padding:5pt 8pt; color:#000; background:#fff; }
+    #berita-acara .ttd { display:grid; grid-template-columns:repeat(3,1fr); gap:10pt; margin-top:28pt; text-align:center; break-inside:avoid; }
+    #berita-acara .ttd .garis { margin-top:48pt; }
+  }
+
+  nav.menu-utama { margin-top: 14px; }
+  nav.menu-utama ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  nav.menu-utama a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--garis, #b7cfc0); background: var(--kartu, #fff); color: var(--teks, #10231a); font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; }
+  nav.menu-utama .ikon { font-size: 1.15rem; line-height: 1; }
+  nav.menu-utama a:hover { border-color: var(--hijau-600, #167a4b); }
+  nav.menu-utama a[aria-current="page"] { background: var(--hijau-700, #12633f); border-color: var(--hijau-700, #12633f); color: #fff; }
+  nav.menu-utama[hidden] { display: none; }
+  nav.menu-utama .p { display: none; }
+  @media (min-width: 640px) {
+    nav.menu-utama .p { display: inline; }
+    nav.menu-utama a { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; }
+  }
+
+  .alat { display: grid !important; grid-template-columns: repeat(var(--kol, 4), 1fr); gap: 8px; margin-top: 14px; }
+  .alat.alat-warga { margin: 12px auto 0; }
+  .btn-alat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; }
+  .btn-alat .ikon { font-size: 1.15rem; line-height: 1; }
+  .btn-alat:hover { border-color: var(--hijau-600, #167a4b); }
+  .btn-alat[aria-pressed="true"] { background: var(--hijau-700, #12633f); color: #fff; }
+  .btn-alat[disabled] { opacity: .5; cursor: not-allowed; }
+  html.besar { font-size: 125%; }
+  .btn-alat .p { display: none; }
+  @media (min-width: 640px) { .btn-alat .p { display: inline; } .btn-alat { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; } }
+</style>
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke isi halaman</a>
+<div id="pengumuman" class="sr-saja" aria-live="polite" aria-atomic="true"></div>
+
+<div class="demo" id="kotak-demo" hidden>
+  <label for="sim-waktu">Mode contoh. Simulasikan waktu:</label>
+  <select id="sim-waktu">
+    <option value="sebelum">Sebelum waktu pengumuman</option>
+    <option value="sesudah">Sesudah waktu pengumuman</option>
+  </select>
+  <label for="sim-kasus">Kasus:</label>
+  <select id="sim-kasus">
+    <option value="normal">Hasil normal</option>
+    <option value="seri">Suara terbanyak sama</option>
+    <option value="selisih">Jumlah suara tidak cocok</option>
+  </select>
+</div>
+
+<header class="kop">
+  <div class="bungkus">
+    <div class="kop-baris">
+      <div id="logo-slot"></div>
+      <div class="kop-teks"><p class="prov" id="t-prov"></p><p class="kel" id="t-kel"></p></div>
+    </div>
+    <div class="judul-bar">
+      <p class="kecil" id="t-judul"></p>
+      <h1><span class="hm">Hasil</span> Pemilihan</h1>
+    </div>
+    <div class="alat tak-cetak" style="--kol:2" role="group" aria-label="Alat bantu"><a class="btn-alat" id="tautan-beranda" href="#" aria-label="Kembali ke beranda"><span class="ikon" aria-hidden="true">&#8592;</span><span class="t">Beranda</span></a><button type="button" class="btn-alat" id="btn-besar" aria-pressed="false" aria-label="Huruf lebih besar"><span class="ikon" aria-hidden="true">Aa</span><span class="t"><span class="p">Huruf </span>besar</span></button></div>
+  </div>
+</header>
+<nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div class="bungkus"><ul>
+<li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
+<li><a data-m="kandidat" href="#" aria-label="Kenali Calon"><span class="ikon" aria-hidden="true">&#128100;</span><span><span class="p">Kenali </span>Calon</span></a></li>
+<li><a data-m="bilik" href="#" aria-label="Coba Bilik Suara"><span class="ikon" aria-hidden="true">&#9745;</span><span><span class="p">Coba </span>Bilik<span class="p"> Suara</span></span></a></li>
+<li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
+</ul></div></nav>
+
+
+<main id="isi" class="bungkus">
+
+  <!-- Terkunci -->
+  <section class="kartu terkunci" id="terkunci" aria-labelledby="h-terkunci" hidden>
+    <div class="gembok" aria-hidden="true">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#12633f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h2 id="h-terkunci" tabindex="-1">Hasil belum diumumkan</h2>
+    <p>Hasil pemilihan akan dibuka pada:</p>
+    <p style="font-weight:800;font-size:1.2rem" id="t-buka"></p>
+    <p class="hitung" id="t-hitung" role="timer" aria-live="off"></p>
+    <p class="bantu" id="t-hitung-label">sampai hasil diumumkan</p>
+    <p class="catatan">Hasil dibuka otomatis pada waktu yang sudah ditentukan panitia. Tidak ada yang dapat membukanya lebih awal, termasuk panitia dan admin.</p>
+  </section>
+
+  <!-- Terbuka -->
+  <div id="terbuka" hidden>
+    <section class="kartu" aria-labelledby="h-hasil">
+      <h2 id="h-hasil" tabindex="-1">Ringkasan hasil</h2>
+      <p class="ringkas" id="t-ringkas"></p>
+      <p id="t-cocok" class="cocok" hidden></p>
+      <p id="t-peringatan" class="peringatan" role="alert" hidden></p>
+    </section>
+
+    <section class="kartu" aria-labelledby="h-grafik">
+      <h2 id="h-grafik">Grafik perolehan suara</h2>
+      <p class="bantu">Persentase dihitung dari total suara masuk. Setiap batang memiliki pola berbeda dan diberi label angka. Rincian lengkap ada pada tabel di bawah.</p>
+      <ul class="grafik" id="grafik" role="img" aria-label="Grafik batang perolehan suara per calon. Rincian lengkap ada pada tabel di bawah."></ul>
+    </section>
+
+    <section class="kartu" aria-labelledby="h-tabel">
+      <h2 id="h-tabel">Tabel perolehan suara</h2>
+      <div class="gulir" tabindex="0" role="region" aria-labelledby="h-tabel">
+        <table>
+          <caption id="cap-tabel"></caption>
+          <thead><tr><th scope="col">Calon</th><th scope="col" class="angka">Suara</th><th scope="col" class="angka">Persen</th></tr></thead>
+          <tbody id="tabel-isi"></tbody>
+          <tfoot id="tabel-kaki"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="kartu" aria-labelledby="h-partisipasi">
+      <h2 id="h-partisipasi">Partisipasi warga</h2>
+      <div class="bar-luar"><div class="bar-dalam" id="bar-partisipasi" role="progressbar" aria-labelledby="h-partisipasi" aria-valuemin="0" aria-valuemax="100"></div></div>
+      <p id="t-partisipasi" style="margin:4px 0 0"></p>
+    </section>
+
+    <section class="kartu" aria-labelledby="h-unduh">
+      <h2 id="h-unduh">Unduh hasil</h2>
+      <p class="bantu">Untuk arsip dan berita acara panitia.</p>
+      <div class="unduh">
+        <button type="button" class="btn utama" id="btn-pdf">Simpan sebagai PDF (berita acara)</button>
+        <button type="button" class="btn" id="btn-excel">Unduh untuk Excel (CSV)</button>
+      </div>
+      <p class="bantu" style="margin-top:12px">Untuk PDF, pilih "Simpan sebagai PDF" pada jendela cetak yang muncul. File CSV dapat dibuka di Excel atau Google Sheets.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer id="t-footer"></footer>
+
+<div id="berita-acara"></div>
+
+<script>
+/* ---- Pelapor galat: galat di dalam halaman ditampilkan di layar agar mudah dilaporkan ---- */
+function laporGalat(e) {
+  try {
+    var b = document.getElementById("galat-skrip");
+    if (!b) {
+      b = document.createElement("div"); b.id = "galat-skrip"; b.setAttribute("role", "alert");
+      b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff4f2;color:#7a1410;border-bottom:3px solid #b3261e;padding:10px 14px;font:14px/1.4 sans-serif;white-space:pre-wrap";
+      document.body.appendChild(b);
+    }
+    b.textContent = "Terjadi galat pada halaman. Mohon kirim tulisan ini ke pengembang:\n" + (e && e.message ? e.message : String(e)) + "\n" + ((e && e.stack) ? String(e.stack).split("\n").slice(0, 3).join("\n") : "");
+  } catch (x) {}
+}
+if (!window.__vtkGalat) { window.__vtkGalat = true; window.addEventListener("error", function (ev) { window.laporGalat && window.laporGalat(ev.error || ev.message); }); }
+/* Galat di dalam fungsi pemulih (callback) google.script.run biasanya disamarkan Google; bungkus agar pesan aslinya terlihat. */
+var RUN = (function () {
+  function bungkus(r) {
+    return new Proxy({}, { get: function (_, n) {
+      if (n === "withSuccessHandler" || n === "withFailureHandler") {
+        return function (f) { return bungkus(r[n](function () { try { return f.apply(this, arguments); } catch (e) { laporGalat(e); } })); };
+      }
+      return function () { return r[n].apply(r, arguments); };
+    } });
+  }
+  return (window.google && google.script && google.script.run) ? bungkus(google.script.run) : null;
+})();
+/* ---- Pindah halaman di dalam bingkai yang sama (aman di Google Sites): isi dokumen diganti tanpa membuka alamat lain ---- */
+function pindahHalaman(h, href) {
+  if (!RUN) { window.open(href, "_blank"); return; }
+  RUN.withSuccessHandler(function (html) {
+    if (!html) { window.open(href, "_blank"); return; }
+    try { window.dispatchEvent(new Event("pagehide")); } catch (e) {}
+    try { var t = setTimeout(function () {}, 0); for (var i = 0; i <= t; i++) { clearTimeout(i); clearInterval(i); } } catch (e) {}
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    window.scrollTo(0, 0); document.open(); document.write(html); document.close();
+  }).withFailureHandler(function () { window.open(href, "_blank"); }).ambilHalaman(h);
+}
+document.addEventListener("click", function (ev) {
+  try {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    var href = a.getAttribute("href") || "", b = (typeof BASE === "string") ? BASE : "";
+    if (!b || href.indexOf(b) !== 0) return;
+    var m = /[?&]halaman=(\w+)/.exec(href), h = m ? m[1] : "beranda";
+    ev.preventDefault(); pindahHalaman(h, href);
+  } catch (x) { laporGalat(x); }
+});
+var BASE = "";
+var ADA_GAS = !!(window.google && google.script && google.script.run);
+/* ====================================================================
+   Halaman Hasil (contoh tampilan).
+   Penting: pada versi sungguhan, SERVER yang memutuskan boleh atau
+   tidaknya hasil dikirim. Sebelum waktu pengumuman, server hanya
+   mengembalikan {terkunci:true, bukaPada:..., waktuServer:...} tanpa angka
+   apa pun. Jam di HP warga tidak dipercaya.
+   ==================================================================== */
+var CONFIG = {
+  modeDemo: !ADA_GAS,
+  logoUrl: "",
+  provinsi: "Provinsi DKI Jakarta",
+  kelurahan: "Kelurahan Contoh Baru",
+  rusun: "Rusun Contoh Asri",
+  judulPemilihan: "Pemilihan Ketua RT 003",
+  umumkanHasil: "2026-12-21T21:00",      // waktu pengumuman
+  mulaiTeks: "Minggu, 20 Desember 2026, pukul 08.00 WIB",
+  selesaiTeks: "Senin, 21 Desember 2026, pukul 20.00 WIB",
+  teksFooter: "Voteku • Pemilihan jujur, adil, dan rahasia",
+  urlBeranda: BASE || "index.html",
+  panitia: [                              // diisi admin, tampil di berita acara
+    { jabatan: "Ketua Panitia", nama: "" },
+    { jabatan: "Sekretaris", nama: "" },
+    { jabatan: "Pengawas/Saksi", nama: "" }
+  ]
+};
+
+/* Data contoh. Tidak ditanam di halaman sungguhan; datang dari server. */
+function dataContoh(kasus) {
+  var d = {
+    totalKK: 750, kkSudahMemilih: 612, kosong: 10,
+    suara: [
+      { no: 1, nama: "Calon Contoh Satu", jumlah: 198 },
+      { no: 2, nama: "Calon Contoh Dua", jumlah: 310 },
+      { no: 3, nama: "Calon Contoh Tiga", jumlah: 94 }
+    ]
+  };
+  if (kasus === "seri") { d.suara[0].jumlah = 252; d.suara[1].jumlah = 252; d.suara[2].jumlah = 98; }
+  if (kasus === "selisih") { d.kkSudahMemilih = 615; }
+  return d;
+}
+
+var hasil = null, timerHitung = null, sudahDibuka = false;
+function $(id) { return document.getElementById(id); }
+function el(tag, kelas, teks) { var e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; }
+function umumkan(teks) { var a = $("pengumuman"); a.textContent = ""; setTimeout(function () { a.textContent = teks; }, 60); }
+function angka(n) { return new Intl.NumberFormat("id-ID").format(n); }
+function persen(n, total) { return total ? n * 100 / total : 0; }
+function fmtPersen(p) { return new Intl.NumberFormat("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(p); }
+function tanggalPanjang(d) {
+  if (isNaN(d)) return "(jadwal belum diatur)";
+  return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(d) +
+    ", pukul " + new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }).format(d).replace(":", ".") + " WIB";
+}
+
+/* ---------------------------- Sumber waktu ----------------------------- */
+function bukaPada() { var t = String(CONFIG.umumkanHasil); return new Date(/T\d\d:\d\d$/.test(t) ? t + ":00+07:00" : t); }
+var offsetDemo = 0;
+function sekarang() { return new Date(Date.now() + offsetDemo); }
+function aturSimulasiWaktu() {
+  offsetDemo = $("sim-waktu").value === "sesudah" ? bukaPada().getTime() + 60000 - Date.now() : 0;
+}
+
+/* ---------------------------- Ambil hasil ------------------------------ */
+function ambilHasil(cb) {
+  if (window.google && google.script && google.script.run) {
+    RUN.withSuccessHandler(function (r) {
+      if (!r || r.ok === false) { cb({ galat: true }); return; }
+      if (r.waktuServer) offsetDemo = r.waktuServer - Date.now();   // pakai jam server, bukan jam HP
+      cb(r);
+    }).withFailureHandler(function () { cb({ galat: true }); }).ambilHasilPublik();
+  } else {
+    setTimeout(function () {
+      if (sekarang() < bukaPada()) cb({ terkunci: true, bukaPada: CONFIG.umumkanHasil });
+      else cb({ terkunci: false, data: dataContoh($("sim-kasus").value) });
+    }, 200);
+  }
+}
+function muat() {
+  ambilHasil(function (r) {
+    if (r && r.galat) { $("terkunci").hidden = false; $("terbuka").hidden = true; $("t-hitung").textContent = "Gagal memuat. Muat ulang halaman ini."; return; }
+    if (r.terkunci) { tampilTerkunci(); }
+    else { hasil = r.data; tampilTerbuka(); }
+  });
+}
+
+/* ------------------------------ Terkunci ------------------------------- */
+function teksSisa(ms) {
+  if (ms < 0) ms = 0;
+  var s = Math.floor(ms / 1000), h = Math.floor(s / 86400); s -= h * 86400;
+  var j = Math.floor(s / 3600); s -= j * 3600; var m = Math.floor(s / 60); s -= m * 60;
+  var bagian = [];
+  if (h) bagian.push(h + " hari");
+  if (h || j) bagian.push(j + " jam");
+  bagian.push(m + " menit"); bagian.push(s + " detik");
+  return bagian.join(" ");
+}
+function tampilTerkunci() {
+  $("terkunci").hidden = false; $("terbuka").hidden = true; sudahDibuka = false;
+  $("t-buka").textContent = tanggalPanjang(bukaPada());
+  if (timerHitung) clearInterval(timerHitung);
+  var perbarui = function () {
+    var sisa = bukaPada() - sekarang();
+    $("t-hitung").textContent = teksSisa(sisa);
+    if (sisa <= 0) {
+      clearInterval(timerHitung); timerHitung = null;
+      $("t-hitung").textContent = "Membuka hasil...";
+      setTimeout(muat, 1500);     // server yang memutuskan; bila masih terkunci, tampil hitung mundur lagi
+    }
+  };
+  perbarui(); timerHitung = setInterval(perbarui, 1000);
+}
+
+/* ------------------------------ Terbuka -------------------------------- */
+var POLA = ["pola0", "pola1", "pola2", "pola3", "pola4"];
+function hitungHasil(d) {
+  var jumlahCalon = d.suara.reduce(function (a, k) { return a + k.jumlah; }, 0);
+  var totalMasuk = jumlahCalon + d.kosong;
+  var terbanyak = Math.max.apply(null, d.suara.map(function (k) { return k.jumlah; }));
+  var pemenang = d.suara.filter(function (k) { return k.jumlah === terbanyak; });
+  return { totalMasuk: totalMasuk, terbanyak: terbanyak, pemenang: pemenang, seri: pemenang.length > 1, cocok: totalMasuk === d.kkSudahMemilih };
+}
+function tampilTerbuka() {
+  var d = hasil, h = hitungHasil(d);
+  $("terkunci").hidden = true; $("terbuka").hidden = false;
+  if (timerHitung) { clearInterval(timerHitung); timerHitung = null; }
+  var urut = d.suara.slice().sort(function (a, b) { return a.no - b.no; });
+
+  /* Ringkasan teks */
+  var r = $("t-ringkas"); r.innerHTML = "";
+  r.appendChild(document.createTextNode(CONFIG.judulPemilihan + ". "));
+  if (h.totalMasuk === 0) {
+    r.appendChild(document.createTextNode("Belum ada suara yang masuk."));
+  } else if (h.seri) {
+    r.appendChild(document.createTextNode("Suara terbanyak sama: "));
+    var st = el("strong", "", h.pemenang.map(function (k) { return "Nomor " + k.no + ", " + k.nama; }).join(" dan "));
+    r.appendChild(st);
+    r.appendChild(document.createTextNode(", masing-masing " + angka(h.terbanyak) + " suara (" + fmtPersen(persen(h.terbanyak, h.totalMasuk)) + " persen). Panitia menentukan langkah berikutnya sesuai aturan yang disepakati. "));
+  } else {
+    var w = h.pemenang[0];
+    r.appendChild(document.createTextNode("Suara terbanyak diperoleh calon "));
+    r.appendChild(el("strong", "", "Nomor " + w.no + ", " + w.nama));
+    r.appendChild(document.createTextNode(", yaitu " + angka(w.jumlah) + " suara atau " + fmtPersen(persen(w.jumlah, h.totalMasuk)) + " persen. "));
+  }
+  if (h.totalMasuk) r.appendChild(document.createTextNode("Total suara masuk " + angka(h.totalMasuk) + " dari " + angka(d.totalKK) + " KK (" + fmtPersen(persen(h.totalMasuk, d.totalKK)) + " persen)."));
+
+  var cocok = $("t-cocok"), per = $("t-peringatan");
+  cocok.hidden = true; per.hidden = true;
+  if (h.cocok) { cocok.hidden = false; cocok.textContent = "Pemeriksaan: jumlah suara masuk (" + angka(h.totalMasuk) + ") sama dengan jumlah KK yang tercatat memilih (" + angka(d.kkSudahMemilih) + ")."; }
+  else { per.hidden = false; per.textContent = "Peringatan: jumlah suara masuk (" + angka(h.totalMasuk) + ") tidak sama dengan jumlah KK yang tercatat memilih (" + angka(d.kkSudahMemilih) + "). Panitia perlu memeriksa sebelum hasil dianggap final."; }
+
+  /* Grafik */
+  var g = $("grafik"); g.innerHTML = "";
+  var baris = urut.map(function (k, i) { return { label: "Nomor " + k.no + ", " + k.nama, jumlah: k.jumlah, pola: POLA[i % POLA.length], unggul: h.pemenang.indexOf(k) >= 0 && h.totalMasuk > 0 }; });
+  baris.push({ label: "Suara Kosong", jumlah: d.kosong, pola: "pola-kosong", unggul: false });
+  baris.forEach(function (b) {
+    var p = persen(b.jumlah, h.totalMasuk);
+    var li = el("li"), lab = el("div", "g-label"), kiri = el("span", "", b.label);
+    if (b.unggul) kiri.appendChild(el("span", "lencana", h.seri ? "Suara terbanyak (sama)" : "Suara terbanyak"));
+    lab.appendChild(kiri); lab.appendChild(el("span", "angka", angka(b.jumlah) + " suara (" + fmtPersen(p) + "%)"));
+    var jalur = el("div", "g-jalur"), bt = el("div", "g-batang " + b.pola); bt.style.width = p + "%";
+    jalur.appendChild(bt); li.appendChild(lab); li.appendChild(jalur); g.appendChild(li);
+  });
+
+  /* Tabel */
+  $("cap-tabel").textContent = "Perolehan suara " + CONFIG.judulPemilihan + ". Persen dari total suara masuk.";
+  var tb = $("tabel-isi"); tb.innerHTML = "";
+  function barisTabel(nama, jumlah) {
+    var tr = el("tr"), th = el("th", "", nama); th.scope = "row";
+    tr.appendChild(th); tr.appendChild(el("td", "angka", angka(jumlah))); tr.appendChild(el("td", "angka", fmtPersen(persen(jumlah, h.totalMasuk)) + "%"));
+    tb.appendChild(tr);
+  }
+  urut.forEach(function (k) { barisTabel("Nomor " + k.no + ", " + k.nama, k.jumlah); });
+  barisTabel("Suara Kosong", d.kosong);
+  var kaki = $("tabel-kaki"); kaki.innerHTML = "";
+  var tf = el("tr"), tfh = el("th", "", "Total suara masuk"); tfh.scope = "row";
+  tf.appendChild(tfh); tf.appendChild(el("td", "angka", angka(h.totalMasuk))); tf.appendChild(el("td", "angka", h.totalMasuk ? "100,0%" : "0,0%")); kaki.appendChild(tf);
+
+  /* Partisipasi */
+  var pp = persen(h.totalMasuk, d.totalKK), bar = $("bar-partisipasi");
+  bar.style.width = Math.min(100, pp) + "%"; bar.setAttribute("aria-valuenow", Math.round(pp));
+  $("t-partisipasi").textContent = angka(h.totalMasuk) + " dari " + angka(d.totalKK) + " KK menggunakan hak pilih (" + fmtPersen(pp) + " persen). Belum memilih: " + angka(Math.max(0, d.totalKK - h.totalMasuk)) + " KK.";
+
+  if (!sudahDibuka) { sudahDibuka = true; umumkan("Hasil pemilihan sudah diumumkan. " + $("t-ringkas").textContent); }
+}
+
+/* ------------------------------- Unduhan ------------------------------- */
+function bangunBeritaAcara() {
+  var d = hasil, h = hitungHasil(d), urut = d.suara.slice().sort(function (a, b) { return a.no - b.no; });
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var baris = urut.map(function (k) { return "<tr><td>Nomor " + k.no + ", " + esc(k.nama) + "</td><td style='text-align:right'>" + angka(k.jumlah) + "</td><td style='text-align:right'>" + fmtPersen(persen(k.jumlah, h.totalMasuk)) + "%</td></tr>"; }).join("");
+  baris += "<tr><td>Suara Kosong</td><td style='text-align:right'>" + angka(d.kosong) + "</td><td style='text-align:right'>" + fmtPersen(persen(d.kosong, h.totalMasuk)) + "%</td></tr>";
+  baris += "<tr><th>Total suara masuk</th><th style='text-align:right'>" + angka(h.totalMasuk) + "</th><th style='text-align:right'>100,0%</th></tr>";
+  var kesimpulan = h.seri
+    ? "Suara terbanyak sama antara " + h.pemenang.map(function (k) { return "Nomor " + k.no + " (" + esc(k.nama) + ")"; }).join(" dan ") + ". Langkah selanjutnya ditentukan panitia sesuai aturan yang disepakati."
+    : "Calon Nomor " + h.pemenang[0].no + " (" + esc(h.pemenang[0].nama) + ") memperoleh suara terbanyak.";
+  var ttd = CONFIG.panitia.map(function (p) { return "<div><div>" + esc(p.jabatan) + "</div><div class='garis'>" + (p.nama ? esc(p.nama) : "(................................)") + "</div></div>"; }).join("");
+  $("berita-acara").innerHTML =
+    "<h1>Berita Acara Hasil Pemilihan</h1><p class='tengah'><strong>" + esc(CONFIG.judulPemilihan) + "</strong><br>" +
+    esc(CONFIG.kelurahan) + (CONFIG.rusun ? " • " + esc(CONFIG.rusun) : "") + ", " + esc(CONFIG.provinsi) + "</p>" +
+    "<p>Pemungutan suara dilaksanakan secara elektronik melalui aplikasi Voteku, mulai " + esc(CONFIG.mulaiTeks) + " sampai " + esc(CONFIG.selesaiTeks) + ". Hasil diumumkan pada " + esc(tanggalPanjang(bukaPada())) + ".</p>" +
+    "<table><thead><tr><th style='text-align:left'>Calon</th><th>Suara</th><th>Persen</th></tr></thead><tbody>" + baris + "</tbody></table>" +
+    "<p>Jumlah KK terdaftar: " + angka(d.totalKK) + ". KK yang menggunakan hak pilih: " + angka(d.kkSudahMemilih) + " (" + fmtPersen(persen(d.kkSudahMemilih, d.totalKK)) + "%). Jumlah suara masuk: " + angka(h.totalMasuk) + (h.cocok ? " (sesuai dengan jumlah KK yang menggunakan hak pilih)." : " (TIDAK SAMA dengan jumlah KK yang menggunakan hak pilih; perlu pemeriksaan panitia).") + "</p>" +
+    "<p>" + kesimpulan + "</p><p>Demikian berita acara ini dibuat dengan sebenarnya.</p>" +
+    "<div class='ttd'>" + ttd + "</div>" +
+    "<p style='margin-top:24pt;font-size:9pt'>Dicetak dari Voteku pada " + esc(new Date().toLocaleString("id-ID")) + ".</p>";
+}
+$("btn-pdf").addEventListener("click", function () {
+  if (!hasil) return;
+  bangunBeritaAcara();
+  document.body.classList.add("cetak"); window.print(); document.body.classList.remove("cetak");
+});
+$("btn-excel").addEventListener("click", function () {
+  if (!hasil) return;
+  var d = hasil, h = hitungHasil(d), urut = d.suara.slice().sort(function (a, b) { return a.no - b.no; });
+  function sel(v) { v = String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  var baris = [
+    [CONFIG.judulPemilihan], [CONFIG.kelurahan + (CONFIG.rusun ? " - " + CONFIG.rusun : "") + ", " + CONFIG.provinsi], [],
+    ["Calon", "Suara", "Persen dari suara masuk"]
+  ];
+  urut.forEach(function (k) { baris.push(["Nomor " + k.no + ", " + k.nama, k.jumlah, fmtPersen(persen(k.jumlah, h.totalMasuk)) + "%"]); });
+  baris.push(["Suara Kosong", d.kosong, fmtPersen(persen(d.kosong, h.totalMasuk)) + "%"]);
+  baris.push(["Total suara masuk", h.totalMasuk, "100,0%"]); baris.push([]);
+  baris.push(["KK terdaftar", d.totalKK]); baris.push(["KK yang menggunakan hak pilih", d.kkSudahMemilih]);
+  baris.push(["Partisipasi", fmtPersen(persen(h.totalMasuk, d.totalKK)) + "%"]);
+  baris.push(["Pemeriksaan jumlah suara", h.cocok ? "Sesuai" : "TIDAK SAMA, perlu diperiksa"]);
+  var csv = "﻿" + baris.map(function (b) { return b.map(sel).join(";"); }).join("\r\n");
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Hasil-" + CONFIG.judulPemilihan.replace(/[^A-Za-z0-9 _-]/g, "").trim().replace(/\s+/g, "-") + ".csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+
+/* ------------------------------- Umum ---------------------------------- */
+function isiKop() {
+  var c = CONFIG;
+  document.title = "Hasil – " + c.judulPemilihan;
+  var slot = $("logo-slot"); slot.innerHTML = "";
+  if (c.logoUrl) { var im = el("img", "logo"); im.src = c.logoUrl; im.alt = "Logo " + c.provinsi; slot.appendChild(im); }
+  else { var d = el("div", "logo-kosong", "Logo"); d.setAttribute("aria-hidden", "true"); slot.appendChild(d); }
+  $("t-prov").textContent = c.provinsi;
+  $("t-kel").textContent = c.kelurahan + (c.rusun ? " • " + c.rusun : "");
+  $("t-judul").textContent = c.judulPemilihan;
+  $("t-footer").textContent = c.teksFooter;
+  $("tautan-beranda").href = c.urlBeranda; $("tautan-beranda").target = "_top";
+}
+$("btn-besar").addEventListener("click", function () {
+  var on = document.documentElement.classList.toggle("besar");
+  this.setAttribute("aria-pressed", String(on)); this.querySelector(".t").innerHTML = on ? '<span class="p">Huruf </span>biasa' : '<span class="p">Huruf </span>besar';
+});
+$("sim-waktu").addEventListener("change", function () { aturSimulasiWaktu(); hasil = null; muat(); });
+$("sim-kasus").addEventListener("change", function () { if (!$("terbuka").hidden) muat(); });
+
+function terapkanPengaturan(p) {
+  if (!p) return;
+  for (var k in p) { if (Object.prototype.hasOwnProperty.call(CONFIG, k)) CONFIG[k] = p[k]; }
+  isiKop(); muat();
+}
+
+$("kotak-demo").hidden = !CONFIG.modeDemo;
+if (ADA_GAS) {
+  RUN.withSuccessHandler(function (r) {
+    if (!r || !r.ok) { isiKop(); muat(); return; }
+    var d = r.data;
+    d.mulaiTeks = tanggalPanjang(new Date(d.tanggalPemilihan + "T" + d.jamMulai + ":00+07:00"));
+    d.selesaiTeks = tanggalPanjang(new Date(d.tanggalSelesai + "T" + d.jamSelesai + ":00+07:00"));
+    terapkanPengaturan(d);            // mengisi kop lalu memuat hasil
+  }).withFailureHandler(function () { isiKop(); muat(); }).ambilPublik();
+} else { isiKop(); aturSimulasiWaktu(); muat(); }
+var HALAMAN_INI = "hasil";
+(function () {
+  var m = document.getElementById("menu-utama"); if (!m) return;
+  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], bilik: ["?halaman=bilik", "index.html?halaman=bilik"], hasil: ["?halaman=hasil", "hasil.html"] };
+  var ini = HALAMAN_INI;
+  [].forEach.call(m.querySelectorAll("a"), function (a) {
+    var k = a.getAttribute("data-m");
+    a.href = BASE ? BASE + peta[k][0] : peta[k][1]; a.target = "_top";
+    if (k === ini) a.setAttribute("aria-current", "page");
+  });
+})();
+</script>
+</body>
+</html>

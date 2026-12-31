@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script src="config.js"></script>
+<script src="gas-shim.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenali Calon – Voteku</title>
+<style>
+  :root {
+    --hijau-900:#0b3d2a; --hijau-800:#0d5434; --hijau-700:#12633f; --hijau-600:#167a4b;
+    --hijau-200:#bfe8cf; --hijau-100:#dff5e6; --lime:#c9f26b;
+    --latar:#f4faf3; --kartu:#fff; --teks:#10231a; --teks-lembut:#3f5a4c; --garis:#b7cfc0; --titik:rgba(18,99,63,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --latar:#0c1812; --kartu:#13261c; --teks:#eaf6ee; --teks-lembut:#a9c5b4; --garis:#2f5340;
+      --hijau-100:#17402b; --hijau-200:#1f5a3c; --titik:rgba(201,242,107,.10); }
+  }
+  * { box-sizing:border-box; }
+  html.besar { font-size:125%; }
+  body { margin:0; font-family:"Inter","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:1.125rem; line-height:1.6;
+    color:var(--teks); background-color:var(--latar); background-image:radial-gradient(var(--titik) 1.2px, transparent 1.2px);
+    background-size:22px 22px; min-height:100vh; display:flex; flex-direction:column; }
+  [hidden] { display:none !important; }
+  .bungkus { width:100%; max-width:720px; margin:0 auto; padding:0 16px; }
+  :focus-visible { outline:4px solid var(--lime); outline-offset:2px; box-shadow:0 0 0 2px var(--hijau-900); }
+  .lompat { position:absolute; left:-999px; top:0; background:var(--hijau-800); color:#fff; padding:12px 16px; z-index:10; }
+  .lompat:focus { left:8px; top:8px; }
+  .sr-saja { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  header.kop { padding-top:18px; }
+  .kop-baris { display:flex; align-items:center; gap:12px; }
+  .logo { width:56px; height:56px; flex:none; border-radius:50%; object-fit:contain; background:var(--kartu); border:2px solid var(--garis); }
+  .logo-kosong { width:56px; height:56px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--hijau-100); color:var(--hijau-700); border:2px dashed var(--hijau-600); font-weight:700; font-size:.75rem; }
+  .kop-teks p { margin:0; line-height:1.25; }
+  .kop-teks .prov { font-weight:800; text-transform:uppercase; font-size:.95rem; letter-spacing:.02em; }
+  .kop-teks .kel { font-size:1rem; color:var(--teks-lembut); font-weight:600; }
+  .judul-bar { margin-top:16px; background:linear-gradient(135deg,var(--hijau-600),var(--hijau-800)); color:#fff; border-radius:28px; padding:22px 22px 24px; }
+  .judul-bar .kecil { margin:0; color:#e8f8ee; font-size:1rem; }
+  .judul-bar h1 { margin:2px 0 0; font-size:clamp(1.9rem,7.5vw,2.6rem); line-height:1.1; letter-spacing:-.02em; }
+  .judul-bar .hm { color:var(--lime); }
+  .judul-bar .pem { margin:10px 0 0; font-weight:700; }
+
+  .alat { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .btn { min-height:48px; padding:8px 18px; font:inherit; font-weight:700; border-radius:14px; border:2px solid var(--hijau-700); background:transparent; color:var(--teks); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+  .btn.utama { background:var(--hijau-700); color:#fff; }
+  .btn.utama:hover { background:var(--hijau-800); }
+
+  .pengantar { margin-top:18px; }
+  .pengantar p { margin:8px 0; }
+  .catatan { padding:12px 16px; border-radius:16px; border:2px solid var(--hijau-600); background:var(--hijau-100); font-weight:600; }
+
+  nav.loncat { margin-top:18px; }
+  nav.loncat h2 { font-size:1.1rem; margin:0 0 8px; }
+  nav.loncat ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
+  nav.loncat a { min-height:48px; display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; border:2px solid var(--hijau-600); color:var(--teks); font-weight:700; text-decoration:none; background:var(--kartu); }
+
+  main { padding-bottom:26px; }
+  article.calon { margin-top:22px; background:var(--kartu); border:2px solid var(--garis); border-radius:28px; padding:22px; scroll-margin-top:12px; }
+  .calon-atas { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .foto { width:152px; height:152px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--hijau-100); color:var(--hijau-700); font-weight:800; font-size:3.2rem; border:4px solid var(--hijau-600); overflow:hidden; }
+  .foto img { width:100%; height:100%; object-fit:cover; }
+  @media (prefers-color-scheme: dark) { .foto { color:var(--lime); } }
+  .calon-atas h2 { margin:0; font-size:1.6rem; line-height:1.2; }
+  .calon-atas .no { margin:0 0 4px; font-weight:800; color:var(--hijau-700); letter-spacing:.04em; text-transform:uppercase; font-size:.95rem; }
+  @media (prefers-color-scheme: dark) { .calon-atas .no { color:var(--lime); } }
+  .calon-atas .tag { margin:6px 0 0; color:var(--teks-lembut); font-weight:600; }
+  article h3 { font-size:1.2rem; margin:20px 0 6px; }
+  article p { margin:6px 0; }
+  article ol { margin:6px 0; padding-left:1.4em; }
+  article li { margin:6px 0; }
+  .aksi { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+
+  .bandingkan { margin-top:30px; }
+  .bandingkan h2 { font-size:1.5rem; margin:0 0 8px; }
+  .gulir { overflow-x:auto; background:var(--kartu); border:2px solid var(--garis); border-radius:20px; }
+  table { border-collapse:collapse; width:100%; min-width:560px; font-size:1rem; }
+  caption { text-align:left; padding:12px 14px 4px; font-weight:700; }
+  th,td { text-align:left; vertical-align:top; padding:10px 14px; border-bottom:1px solid var(--garis); }
+  thead th { background:var(--hijau-100); }
+  tbody th { width:110px; }
+  td ol { margin:0; padding-left:1.2em; }
+
+  .ajakan { margin-top:30px; background:var(--hijau-800); color:#fff; border-radius:28px; padding:24px; text-align:center; }
+  .ajakan h2 { margin:0 0 8px; font-size:1.5rem; }
+  .ajakan p { margin:6px 0; color:#e8f8ee; }
+  .ajakan .btn { background:var(--lime); color:var(--hijau-900); border-color:var(--lime); margin-top:10px; font-size:1.15rem; min-height:56px; }
+  .ajakan .btn:focus-visible { box-shadow:0 0 0 2px #fff; }
+
+  .kosong { margin-top:22px; padding:22px; border:2px dashed var(--hijau-600); border-radius:22px; background:var(--kartu); font-weight:600; }
+
+  footer { margin-top:auto; background:var(--hijau-800); color:#cfe9da; text-align:center; padding:18px 16px; font-size:.95rem; }
+
+  @media print {
+    body { background:#fff; color:#000; }
+    .tak-cetak, nav.loncat, .ajakan, footer, .aksi { display:none !important; }
+    article.calon { break-inside:avoid; border-color:#999; }
+  }
+
+  nav.menu-utama { margin-top: 14px; }
+  nav.menu-utama ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  nav.menu-utama a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--garis, #b7cfc0); background: var(--kartu, #fff); color: var(--teks, #10231a); font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; }
+  nav.menu-utama .ikon { font-size: 1.15rem; line-height: 1; }
+  nav.menu-utama a:hover { border-color: var(--hijau-600, #167a4b); }
+  nav.menu-utama a[aria-current="page"] { background: var(--hijau-700, #12633f); border-color: var(--hijau-700, #12633f); color: #fff; }
+  nav.menu-utama[hidden] { display: none; }
+  nav.menu-utama .p { display: none; }
+  @media (min-width: 640px) {
+    nav.menu-utama .p { display: inline; }
+    nav.menu-utama a { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; }
+  }
+
+  .alat { display: grid !important; grid-template-columns: repeat(var(--kol, 4), 1fr); gap: 8px; margin-top: 14px; }
+  .alat.alat-warga { margin: 12px auto 0; }
+  .btn-alat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; }
+  .btn-alat .ikon { font-size: 1.15rem; line-height: 1; }
+  .btn-alat:hover { border-color: var(--hijau-600, #167a4b); }
+  .btn-alat[aria-pressed="true"] { background: var(--hijau-700, #12633f); color: #fff; }
+  .btn-alat[disabled] { opacity: .5; cursor: not-allowed; }
+  html.besar { font-size: 125%; }
+  .btn-alat .p { display: none; }
+  @media (min-width: 640px) { .btn-alat .p { display: inline; } .btn-alat { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; } }
+</style>
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke daftar calon</a>
+
+<header class="kop">
+  <div class="bungkus">
+    <div class="kop-baris">
+      <div id="logo-slot"></div>
+      <div class="kop-teks"><p class="prov" id="t-prov"></p><p class="kel" id="t-kel"></p></div>
+    </div>
+    <div class="judul-bar">
+      <p class="kecil" id="t-judul"></p>
+      <h1><span class="hm">Kenali</span> Calon</h1>
+      <p class="pem">Pelajari calon dan visi misinya, kapan saja, sebelum Anda yakin untuk memilih.</p>
+    </div>
+    <div class="alat tak-cetak" style="--kol:3" role="group" aria-label="Alat bantu"><a class="btn-alat" id="tautan-beranda" href="#" aria-label="Kembali ke beranda"><span class="ikon" aria-hidden="true">&#8592;</span><span class="t">Beranda</span></a><button type="button" class="btn-alat" id="btn-besar" aria-pressed="false" aria-label="Huruf lebih besar"><span class="ikon" aria-hidden="true">Aa</span><span class="t"><span class="p">Huruf </span>besar</span></button><button type="button" class="btn-alat" id="btn-cetak" aria-label="Cetak halaman ini"><span class="ikon" aria-hidden="true">&#128424;</span><span class="t">Cetak</span></button></div>
+  </div>
+</header>
+<nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div class="bungkus"><ul>
+<li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
+<li><a data-m="kandidat" href="#" aria-label="Kenali Calon"><span class="ikon" aria-hidden="true">&#128100;</span><span><span class="p">Kenali </span>Calon</span></a></li>
+<li><a data-m="bilik" href="#" aria-label="Coba Bilik Suara"><span class="ikon" aria-hidden="true">&#9745;</span><span><span class="p">Coba </span>Bilik<span class="p"> Suara</span></span></a></li>
+<li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
+</ul></div></nav>
+
+
+<main id="isi" class="bungkus">
+  <p id="sedang-muat" role="status" hidden></p>
+  <button type="button" class="btn" id="btn-muat-ulang" hidden>Muat ulang</button>
+  <div class="pengantar">
+    <p class="catatan">Halaman ini terbuka untuk semua warga. Anda tidak perlu masuk, dan membuka halaman ini berulang kali tidak memengaruhi hak suara Anda.</p>
+    <p>Semua calon ditampilkan dengan format dan urutan nomor yang sama.</p>
+  </div>
+
+  <div class="kosong" id="belum-tayang" hidden role="status">
+    Informasi calon belum dibuka oleh panitia. Silakan kembali lagi nanti.
+  </div>
+
+  <div id="isi-calon" hidden>
+    <nav class="loncat tak-cetak" aria-label="Loncat ke calon">
+      <h2>Loncat ke calon</h2>
+      <ul id="daftar-loncat"></ul>
+    </nav>
+
+    <div id="daftar-calon"></div>
+
+    <section class="bandingkan" aria-labelledby="h-bandingkan">
+      <h2 id="h-bandingkan">Bandingkan calon</h2>
+      <div class="gulir" tabindex="0" role="region" aria-labelledby="h-bandingkan">
+        <table id="tabel">
+          <caption>Perbandingan visi dan misi calon. Geser ke samping bila tabel terpotong.</caption>
+          <thead id="tabel-kepala"></thead>
+          <tbody id="tabel-isi"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ajakan tak-cetak" aria-labelledby="h-ajakan">
+      <h2 id="h-ajakan">Sudah yakin dengan pilihan Anda?</h2>
+      <p>Anda boleh kembali membaca halaman ini sebanyak yang diperlukan. Bila sudah siap, masuk ke Bilik Suara dengan nomor unit dan voucher.</p>
+      <p id="t-jadwal" style="font-weight:700"></p>
+      <a class="btn" id="tautan-masuk" href="index.html#h-masuk">Masuk ke Bilik Suara</a>
+    </section>
+  </div>
+</main>
+
+<footer id="t-footer"></footer>
+
+<script>
+/* ---- Pelapor galat: galat di dalam halaman ditampilkan di layar agar mudah dilaporkan ---- */
+function laporGalat(e) {
+  try {
+    var b = document.getElementById("galat-skrip");
+    if (!b) {
+      b = document.createElement("div"); b.id = "galat-skrip"; b.setAttribute("role", "alert");
+      b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff4f2;color:#7a1410;border-bottom:3px solid #b3261e;padding:10px 14px;font:14px/1.4 sans-serif;white-space:pre-wrap";
+      document.body.appendChild(b);
+    }
+    b.textContent = "Terjadi galat pada halaman. Mohon kirim tulisan ini ke pengembang:\n" + (e && e.message ? e.message : String(e)) + "\n" + ((e && e.stack) ? String(e.stack).split("\n").slice(0, 3).join("\n") : "");
+  } catch (x) {}
+}
+if (!window.__vtkGalat) { window.__vtkGalat = true; window.addEventListener("error", function (ev) { window.laporGalat && window.laporGalat(ev.error || ev.message); }); }
+/* Galat di dalam fungsi pemulih (callback) google.script.run biasanya disamarkan Google; bungkus agar pesan aslinya terlihat. */
+var RUN = (function () {
+  function bungkus(r) {
+    return new Proxy({}, { get: function (_, n) {
+      if (n === "withSuccessHandler" || n === "withFailureHandler") {
+        return function (f) { return bungkus(r[n](function () { try { return f.apply(this, arguments); } catch (e) { laporGalat(e); } })); };
+      }
+      return function () { return r[n].apply(r, arguments); };
+    } });
+  }
+  return (window.google && google.script && google.script.run) ? bungkus(google.script.run) : null;
+})();
+/* ---- Pindah halaman di dalam bingkai yang sama (aman di Google Sites): isi dokumen diganti tanpa membuka alamat lain ---- */
+function pindahHalaman(h, href) {
+  if (!RUN) { window.open(href, "_blank"); return; }
+  RUN.withSuccessHandler(function (html) {
+    if (!html) { window.open(href, "_blank"); return; }
+    try { window.dispatchEvent(new Event("pagehide")); } catch (e) {}
+    try { var t = setTimeout(function () {}, 0); for (var i = 0; i <= t; i++) { clearTimeout(i); clearInterval(i); } } catch (e) {}
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    window.scrollTo(0, 0); document.open(); document.write(html); document.close();
+  }).withFailureHandler(function () { window.open(href, "_blank"); }).ambilHalaman(h);
+}
+document.addEventListener("click", function (ev) {
+  try {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+    var href = a.getAttribute("href") || "", b = (typeof BASE === "string") ? BASE : "";
+    if (!b || href.indexOf(b) !== 0) return;
+    var m = /[?&]halaman=(\w+)/.exec(href), h = m ? m[1] : "beranda";
+    ev.preventDefault(); pindahHalaman(h, href);
+  } catch (x) { laporGalat(x); }
+});
+var BASE = "";
+var ADA_GAS = !!(window.google && google.script && google.script.run);
+/* Data diisi dari sheet Kandidat dan Pengaturan lewat terapkanPengaturan().
+   Halaman ini publik: tidak memuat data pemilih, voucher, atau hasil. */
+var CONFIG = {
+  logoUrl: "",
+  provinsi: "Provinsi DKI Jakarta",
+  kelurahan: "Kelurahan Contoh Baru",
+  rusun: "Rusun Contoh Asri",
+  judulPemilihan: "Pemilihan Ketua RT 003",
+  tayang: true,               // admin dapat menutup halaman ini bila data belum final
+  teksJadwal: "Pemungutan suara: Minggu, 20 Desember 2026, pukul 08.00 sampai Senin, 21 Desember 2026, pukul 20.00 WIB.",
+  urlBeranda: BASE || "index.html",   // pada versi GAS: alamat web app
+  teksFooter: "Voteku • Pemilihan jujur, adil, dan rahasia",
+  /* Nomor urut tetap, tampil dalam format yang sama untuk semua calon. */
+  kandidat: [
+    { no:1, nama:"Calon Contoh Satu", tagline:"Rusun yang bersih dan aman", fotoUrl:"",
+      profil:"Penghuni sejak 2018. Aktif dalam kerja bakti dan kegiatan keamanan lingkungan.",
+      visi:"Lingkungan rusun yang bersih, aman, dan rukun.",
+      misi:["Memperbaiki kebersihan area bersama.","Menambah penerangan lorong.","Mengadakan rapat warga setiap bulan."] },
+    { no:2, nama:"Calon Contoh Dua", tagline:"Transparan dan peduli warga", fotoUrl:"",
+      profil:"Penghuni sejak 2015. Pernah menjadi bendahara kegiatan warga.",
+      visi:"Pengurus yang terbuka dan peduli kepada seluruh warga.",
+      misi:["Membuka laporan keuangan setiap bulan.","Menyediakan layanan pengaduan warga yang mudah.","Mengadakan kegiatan untuk lansia dan anak-anak."] },
+    { no:3, nama:"Calon Contoh Tiga", tagline:"Guyub dan ramah semua usia", fotoUrl:"",
+      profil:"Penghuni sejak 2020. Aktif di kegiatan olahraga dan kesenian warga.",
+      visi:"Rusun yang guyub, ramah, dan nyaman untuk semua usia.",
+      misi:["Mengadakan kegiatan bersama setiap bulan.","Menyediakan fasilitas ramah disabilitas.","Bekerja sama dengan kelurahan."] }
+  ]
+};
+
+function $(id) { return document.getElementById(id); }
+function el(tag, kelas, teks) { var e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; }
+
+function teksLengkap(k) {
+  return "Nomor " + k.no + ", " + k.nama + ". Visi: " + k.visi + ". Misi: " +
+    k.misi.map(function (m, i) { return "Nomor " + (i + 1) + ", " + m; }).join(". ") + ".";
+}
+var bisaSuara = "speechSynthesis" in window;
+function dengarkan(teks) {
+  if (!bisaSuara) return;
+  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(teks); u.lang = "id-ID"; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {}
+}
+function berhenti() { if (bisaSuara) { try { speechSynthesis.cancel(); } catch (e) {} } }
+
+function render() {
+  var c = CONFIG;
+  document.title = "Kenali Calon – " + c.judulPemilihan;
+  var slot = $("logo-slot"); slot.innerHTML = "";
+  if (c.logoUrl) { var im = el("img", "logo"); im.src = c.logoUrl; im.alt = "Logo " + c.provinsi; slot.appendChild(im); }
+  else { var d = el("div", "logo-kosong", "Logo"); d.setAttribute("aria-hidden", "true"); slot.appendChild(d); }
+  $("t-prov").textContent = c.provinsi;
+  $("t-kel").textContent = c.kelurahan + (c.rusun ? " • " + c.rusun : "");
+  $("t-judul").textContent = c.judulPemilihan;
+  $("t-jadwal").textContent = c.teksJadwal;
+  $("t-footer").textContent = c.teksFooter;
+  $("tautan-beranda").href = c.urlBeranda; $("tautan-beranda").target = "_top";
+  $("tautan-masuk").href = c.urlBeranda; $("tautan-masuk").target = "_top";
+
+  $("belum-tayang").hidden = !!c.tayang;
+  $("isi-calon").hidden = !c.tayang;
+  if (!c.tayang) return;
+
+  var daftar = c.kandidat.slice().sort(function (a, b) { return a.no - b.no; });
+  var loncat = $("daftar-loncat"); loncat.innerHTML = "";
+  var wadah = $("daftar-calon"); wadah.innerHTML = "";
+
+  daftar.forEach(function (k) {
+    var li = el("li"), a = el("a", "", "Nomor " + k.no + ": " + k.nama); a.href = "#calon-" + k.no;
+    li.appendChild(a); loncat.appendChild(li);
+
+    var art = el("article", "calon"); art.id = "calon-" + k.no; art.setAttribute("aria-labelledby", "jdl-" + k.no);
+    var atas = el("div", "calon-atas");
+    var foto = el("div", "foto", String(k.no)); foto.setAttribute("aria-hidden", "true");
+    if (k.fotoUrl) {
+      var f = new Image(); f.alt = ""; f.width = 152; f.height = 152; f.decoding = "async";
+      f.onload = function () { foto.textContent = ""; foto.appendChild(f); };
+      f.src = k.fotoUrl;
+    }
+    var info = el("div");
+    info.appendChild(el("p", "no", "Calon nomor " + k.no));
+    var h = el("h2", "", k.nama); h.id = "jdl-" + k.no; info.appendChild(h);
+    if (k.tagline) info.appendChild(el("p", "tag", k.tagline));
+    atas.appendChild(foto); atas.appendChild(info); art.appendChild(atas);
+
+    if (k.profil) { art.appendChild(el("h3", "", "Profil singkat")); art.appendChild(el("p", "", k.profil)); }
+    art.appendChild(el("h3", "", "Visi")); art.appendChild(el("p", "", k.visi));
+    art.appendChild(el("h3", "", "Misi"));
+    var ol = el("ol"); k.misi.forEach(function (m) { ol.appendChild(el("li", "", m)); }); art.appendChild(ol);
+
+    if (bisaSuara) {
+      var aksi = el("div", "aksi tak-cetak");
+      var b1 = el("button", "btn utama", "Dengarkan visi dan misi"); b1.type = "button";
+      b1.setAttribute("aria-label", "Dengarkan visi dan misi calon nomor " + k.no + ", " + k.nama);
+      b1.addEventListener("click", function () { dengarkan(teksLengkap(k)); });
+      var b2 = el("button", "btn", "Berhenti"); b2.type = "button";
+      b2.setAttribute("aria-label", "Hentikan suara");
+      b2.addEventListener("click", berhenti);
+      aksi.appendChild(b1); aksi.appendChild(b2); art.appendChild(aksi);
+    }
+    wadah.appendChild(art);
+  });
+
+  /* Tabel perbandingan */
+  var kepala = $("tabel-kepala"); kepala.innerHTML = "";
+  var tr = el("tr"); var th0 = el("th", "", "Aspek"); th0.scope = "col"; tr.appendChild(th0);
+  daftar.forEach(function (k) { var th = el("th", "", "Nomor " + k.no + ", " + k.nama); th.scope = "col"; tr.appendChild(th); });
+  kepala.appendChild(tr);
+  var isi = $("tabel-isi"); isi.innerHTML = "";
+  var rVisi = el("tr"), tv = el("th", "", "Visi"); tv.scope = "row"; rVisi.appendChild(tv);
+  daftar.forEach(function (k) { rVisi.appendChild(el("td", "", k.visi)); });
+  isi.appendChild(rVisi);
+  var rMisi = el("tr"), tm = el("th", "", "Misi"); tm.scope = "row"; rMisi.appendChild(tm);
+  daftar.forEach(function (k) { var td = el("td"), o = el("ol"); k.misi.forEach(function (m) { o.appendChild(el("li", "", m)); }); td.appendChild(o); rMisi.appendChild(td); });
+  isi.appendChild(rMisi);
+}
+
+$("btn-besar").addEventListener("click", function () {
+  var on = document.documentElement.classList.toggle("besar");
+  this.setAttribute("aria-pressed", String(on));
+  this.querySelector(".t").innerHTML = on ? '<span class="p">Huruf </span>biasa' : '<span class="p">Huruf </span>besar';
+});
+$("btn-cetak").addEventListener("click", function () { window.print(); });
+
+/* Pintu masuk perubahan dari admin. */
+function terapkanPengaturan(p) {
+  if (!p) return;
+  for (var k in p) { if (Object.prototype.hasOwnProperty.call(CONFIG, k)) CONFIG[k] = p[k]; }
+  render();
+}
+/* Pada versi GAS: RUN.withSuccessHandler(terapkanPengaturan).ambilKandidatPublik(); */
+
+function muatKandidat() {
+  var sb = $("sedang-muat"); sb.hidden = false; sb.textContent = "Memuat data calon...";
+  $("btn-muat-ulang").hidden = true;
+  RUN.withSuccessHandler(function (h) {
+    if (!h || !h.ok) { gagalMuat(); return; }
+    sb.hidden = true; terapkanPengaturan(h.data);
+  }).withFailureHandler(gagalMuat).ambilKandidatPublik();
+}
+function gagalMuat() { $("sedang-muat").textContent = "Data calon belum dapat dimuat. Periksa sambungan internet Anda."; $("btn-muat-ulang").hidden = false; }
+$("btn-muat-ulang").addEventListener("click", muatKandidat);
+if (ADA_GAS) { CONFIG.kandidat = []; CONFIG.tayang = false; $("belum-tayang").hidden = true; $("isi-calon").hidden = true; muatKandidat(); } else { render(); }
+var HALAMAN_INI = "kandidat";
+(function () {
+  var m = document.getElementById("menu-utama"); if (!m) return;
+  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], bilik: ["?halaman=bilik", "index.html?halaman=bilik"], hasil: ["?halaman=hasil", "hasil.html"] };
+  var ini = HALAMAN_INI;
+  [].forEach.call(m.querySelectorAll("a"), function (a) {
+    var k = a.getAttribute("data-m");
+    a.href = BASE ? BASE + peta[k][0] : peta[k][1]; a.target = "_top";
+    if (k === ini) a.setAttribute("aria-current", "page");
+  });
+})();
+</script>
+</body>
+</html>
