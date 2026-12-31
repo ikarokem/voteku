@@ -170,8 +170,8 @@
 </header>
 <nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div class="bungkus"><ul>
 <li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
-<li><a data-m="kandidat" href="#" aria-label="Kenali Calon"><span class="ikon" aria-hidden="true">&#128100;</span><span><span class="p">Kenali </span>Calon</span></a></li>
-<li><a data-m="bilik" href="#" aria-label="Coba Bilik Suara"><span class="ikon" aria-hidden="true">&#9745;</span><span><span class="p">Coba </span>Bilik<span class="p"> Suara</span></span></a></li>
+<li><a data-m="kandidat" href="#" aria-label="Calon RT"><span class="ikon" aria-hidden="true">&#128100;</span><span>Calon RT</span></a></li>
+<li><a data-m="voting" href="#" aria-label="Voting"><span class="ikon" aria-hidden="true">&#9745;</span><span>Voting</span></a></li>
 <li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
 </ul></div></nav>
 
@@ -563,7 +563,7 @@ if (ADA_GAS) {
 var HALAMAN_INI = "hasil";
 (function () {
   var m = document.getElementById("menu-utama"); if (!m) return;
-  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], bilik: ["?halaman=bilik", "index.html?halaman=bilik"], hasil: ["?halaman=hasil", "hasil.html"] };
+  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], voting: ["?halaman=voting", "index.html?halaman=voting"], hasil: ["?halaman=hasil", "hasil.html"] };
   var ini = HALAMAN_INI;
   [].forEach.call(m.querySelectorAll("a"), function (a) {
     var k = a.getAttribute("data-m");

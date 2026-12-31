@@ -352,8 +352,8 @@
 </header>
 <nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div class="bungkus"><ul>
 <li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
-<li><a data-m="kandidat" href="#" aria-label="Kenali Calon"><span class="ikon" aria-hidden="true">&#128100;</span><span><span class="p">Kenali </span>Calon</span></a></li>
-<li><a data-m="bilik" href="#" aria-label="Coba Bilik Suara"><span class="ikon" aria-hidden="true">&#9745;</span><span><span class="p">Coba </span>Bilik<span class="p"> Suara</span></span></a></li>
+<li><a data-m="kandidat" href="#" aria-label="Calon RT"><span class="ikon" aria-hidden="true">&#128100;</span><span>Calon RT</span></a></li>
+<li><a data-m="voting" href="#" aria-label="Voting"><span class="ikon" aria-hidden="true">&#9745;</span><span>Voting</span></a></li>
 <li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
 </ul></div></nav>
 <div class="bungkus"><div class="alat alat-warga tak-cetak" style="--kol:2" role="group" aria-label="Alat bantu"><button type="button" class="btn-alat" id="btn-besar" aria-pressed="false" aria-label="Huruf lebih besar"><span class="ikon" aria-hidden="true">Aa</span><span class="t"><span class="p">Huruf </span>besar</span></button><button type="button" class="btn-alat" id="btn-tema" aria-pressed="false" aria-label="Ganti mode terang atau gelap"><span class="ikon" aria-hidden="true">&#127769;</span><span class="t">Mode gelap</span></button></div></div>
@@ -406,36 +406,7 @@
     </div>
   </section>
 
-  <section class="kenali" aria-labelledby="h-kenali">
-    <h2 id="h-kenali">Kenali calon Anda</h2>
-    <p>Baca profil, visi, dan misi setiap calon kapan saja, sebanyak yang Anda perlu. Tidak perlu masuk.</p>
-    <a id="tautan-kandidat" href="#">Lihat calon dan visi misi</a>
-  </section>
 
-  <section class="login" aria-labelledby="h-masuk">
-    <h2 id="h-masuk">Masuk untuk memilih</h2>
-    <p class="petunjuk">Satu Kepala Keluarga memiliki satu suara. Suara Anda dijaga kerahasiaannya.</p>
-    <p class="info-status" id="t-info-status" role="status"></p>
-    <form id="form-masuk" novalidate autocomplete="off">
-      <label for="unit">Nomor unit</label>
-      <p class="bantu" id="bantu-unit">Contoh: A-1205 (sesuai yang tertera pada kartu voucher).</p>
-      <input type="text" id="unit" name="unit" inputmode="text" autocapitalize="characters" spellcheck="false" aria-describedby="bantu-unit" required>
-
-      <label for="voucher">Kode voucher</label>
-      <p class="bantu" id="bantu-voucher">8 karakter, contoh: 7KQM-4XPD. Boleh ditempel.</p>
-      <input type="text" id="voucher" name="voucher" autocapitalize="characters" spellcheck="false" aria-describedby="bantu-voucher" required>
-
-      <p id="galat" class="galat" role="alert" hidden></p>
-      <button type="submit" class="tombol" id="btn-masuk">Masuk ke Bilik Suara</button>
-    </form>
-    <p class="info-aman">Pilihan Anda tidak dapat dihubungkan dengan identitas Anda. Panitia tidak dapat melihat pilihan siapa pun.</p>
-    <div class="bantuan" id="kotak-bantuan" role="note">
-      <h3>Belum punya voucher, lupa, atau hilang?</h3>
-      <p>Datang ke meja panitia dengan membawa KK asli. Voucher juga dapat diantar ke unit atau dikirim lewat WhatsApp setelah KK Anda diverifikasi.</p>
-      <p id="t-bantuan-lokasi"></p>
-      <p id="t-bantuan-wa"></p>
-    </div>
-  </section>
 
   <p class="info-aman" style="text-align:center"><a id="tautan-hasil" href="#">Lihat hasil pemilihan</a> &nbsp;&bull;&nbsp; <a id="tautan-panitia" href="#">Masuk panitia</a></p>
 </main>
@@ -443,18 +414,18 @@
 
 <div id="v-bilik" hidden>
   <div class="bungkus">
-    <div class="judul-bar"><p>Bilik Suara</p><h1 id="t-judul-b"></h1></div>
-    <p class="peringatan" id="banner-pratinjau" role="note" hidden>PRATINJAU: ini bilik suara contoh. Pilihan Anda tidak dikirim dan tidak dicatat. Voucher tidak diperlukan.</p>
+    <div class="judul-bar"><p>Voting</p><h1 id="t-judul-b"></h1></div>
+    <p class="peringatan" id="banner-pratinjau" role="note" hidden>PRATINJAU: ini contoh voting. Pilihan Anda tidak dikirim dan tidak dicatat. Token tidak diperlukan.</p>
     <p class="langkah" id="t-langkah"></p>
-    <div class="progres" id="progres" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="progres" id="progres" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   </div>
 <main id="isi-bilik" class="bungkus">
 
   <!-- Langkah 1: Petunjuk -->
   <section class="layar" id="l-petunjuk" aria-labelledby="h-petunjuk">
-    <h2 id="h-petunjuk" tabindex="-1">Petunjuk memilih</h2>
+    <h2 id="h-petunjuk" tabindex="-1">Tata tertib</h2>
     <div class="kartu">
-      <p style="margin:0">Sebelum memilih, harap diperhatikan:</p>
+      <p style="margin:0">Sebelum memilih, harap membaca tata tertib berikut:</p>
       <ul class="aturan">
         <li>Satu Kepala Keluarga memiliki <strong>satu suara</strong>.</li>
         <li>Pilihan Anda <strong>rahasia</strong>. Tidak ada yang dapat melihat pilihan Anda.</li>
@@ -463,10 +434,38 @@
         <li>Setiap calon dapat didengarkan visi dan misinya sebelum Anda memilih.</li>
       </ul>
     </div>
-    <button type="button" class="tombol" id="btn-mulai">Mulai Memilih</button>
+    <button type="button" class="tombol" id="btn-mulai">Saya Mengerti, Lanjut</button>
   </section>
 
-  <!-- Langkah 2: Pilih -->
+  <!-- Langkah 2: Verifikasi DPT (nomor unit dan token) -->
+  <section class="layar" id="l-verifikasi" aria-labelledby="h-verifikasi" hidden>
+    <h2 id="h-verifikasi" tabindex="-1">Verifikasi pemilih (DPT)</h2>
+    <div class="login">
+      <p class="petunjuk">Masukkan nomor unit dan token Anda. Sistem memeriksa apakah keduanya terdaftar dalam DPT dan masih berlaku.</p>
+      <p class="info-status" id="t-info-status" role="status"></p>
+      <form id="form-masuk" novalidate autocomplete="off">
+        <label for="unit">Nomor unit</label>
+        <p class="bantu" id="bantu-unit">Contoh: A-1205 (sesuai yang tertera pada kartu voucher).</p>
+        <input type="text" id="unit" name="unit" inputmode="text" autocapitalize="characters" spellcheck="false" aria-describedby="bantu-unit" required>
+
+        <label for="voucher">Token (kode voucher)</label>
+        <p class="bantu" id="bantu-voucher">8 karakter, contoh: 7KQM-4XPD. Boleh ditempel.</p>
+        <input type="text" id="voucher" name="voucher" autocapitalize="characters" spellcheck="false" aria-describedby="bantu-voucher" required>
+
+        <p id="galat" class="galat" role="alert" hidden></p>
+        <button type="submit" class="tombol" id="btn-masuk">Verifikasi dan Lanjut</button>
+      </form>
+      <p class="info-aman">Pilihan Anda tidak dapat dihubungkan dengan identitas Anda. Panitia tidak dapat melihat pilihan siapa pun.</p>
+      <div class="bantuan" id="kotak-bantuan" role="note">
+        <h3>Belum punya voucher, lupa, atau hilang?</h3>
+        <p>Datang ke meja panitia dengan membawa KK asli. Voucher juga dapat diantar ke unit atau dikirim lewat WhatsApp setelah KK Anda diverifikasi.</p>
+        <p id="t-bantuan-lokasi"></p>
+        <p id="t-bantuan-wa"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Langkah 3: Pilih -->
   <section class="layar" id="l-pilih" aria-labelledby="h-pilih" hidden>
     <h2 id="h-pilih" tabindex="-1">Pilih satu calon</h2>
     <form id="form-pilih" novalidate>
@@ -574,7 +573,8 @@ document.addEventListener("click", function (ev) {
   } catch (x) { laporGalat(x); }
 });
 var BASE = "";
-var PRATINJAU = /[?&]halaman=bilik(&|$)/.test(location.search);   // ?halaman=bilik: bilik contoh, suara TIDAK dikirim
+var PRATINJAU = /[?&]halaman=bilik(&|$)/.test(location.search);   // ?halaman=bilik: contoh voting, suara TIDAK dikirim
+var VOTING = /[?&]halaman=voting(&|$)/.test(location.search);         // ?halaman=voting: halaman voting sungguhan (tata tertib, verifikasi, pilih, kirim)
 var ADA_GAS = !!(window.google && google.script && google.script.run);
 var offsetWaktu = 0;           // selisih jam server dengan jam perangkat
 var tokenWarga = null;         // hanya di memori; hilang bila halaman ditutup
@@ -628,7 +628,6 @@ function isiHalaman() {
   $("t-judul").textContent = c.judulPemilihan;
   $("t-judul-b").textContent = c.judulPemilihan;
   $("t-footer").textContent = c.teksFooter;
-  var tk = $("tautan-kandidat"); tk.href = BASE ? BASE + "?halaman=kandidat" : "kandidat.html"; tk.target = "_top";
   var lok = [c.bantuanLokasi, c.bantuanJam].filter(Boolean).join(". ");
   $("t-bantuan-lokasi").textContent = lok ? "Meja panitia: " + lok + "." : "";
   var wa = $("t-bantuan-wa"); wa.innerHTML = "";
@@ -642,9 +641,6 @@ function isiHalaman() {
   var th = $("tautan-hasil"), tp = $("tautan-panitia");
   th.href = BASE ? BASE + "?halaman=hasil" : "hasil.html"; tp.href = BASE ? BASE + "?halaman=admin" : "admin.html"; th.target = tp.target = "_top";
   $("kotak-bantuan").hidden = !(lok || angkaWa.length >= 9);
-  document.querySelector(".kenali p").textContent = c.kandidatTayang
-    ? "Baca profil, visi, dan misi setiap calon kapan saja, sebanyak yang Anda perlu. Tidak perlu masuk."
-    : "Halaman calon belum dibuka oleh panitia. Silakan cek kembali nanti.";
   var mulai = ymd(c.tanggalPemilihan);
   var bulan = new Intl.DateTimeFormat("id-ID", { month: "long" }).format(mulai);
   $("t-hari").textContent = new Intl.DateTimeFormat("id-ID", { weekday: "long" }).format(mulai);
@@ -667,7 +663,7 @@ function hitungStatus() {
   el.setAttribute("data-s", s);
   el.textContent = s === "belum" ? "Belum dibuka" : s === "buka" ? "Pemungutan dibuka" : "Pemungutan ditutup";
   var info = $("t-info-status");
-  if (s === "belum") info.textContent = "Pemungutan suara belum dibuka. Tombol Masuk aktif otomatis pada " + new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(waktu(CONFIG.tanggalPemilihan, CONFIG.jamMulai)) + ", pukul " + CONFIG.jamMulai + " WIB." + (CONFIG.kandidatTayang ? " Sambil menunggu, Anda dapat mengenali calon." : "");
+  if (s === "belum") info.textContent = "Pemungutan suara belum dibuka. Tombol verifikasi aktif otomatis pada " + new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }).format(waktu(CONFIG.tanggalPemilihan, CONFIG.jamMulai)) + ", pukul " + CONFIG.jamMulai + " WIB." + (CONFIG.kandidatTayang ? " Sambil menunggu, Anda dapat mengenali calon." : "");
   else if (s === "selesai") info.textContent = "Pemungutan suara sudah ditutup. Hasil dapat dilihat pada waktu pengumuman.";
   else info.textContent = "";
   var btn = $("btn-masuk"), boleh = s === "buka" || CONFIG.modeDemo;
@@ -713,11 +709,11 @@ $("form-masuk").addEventListener("submit", function (e) {
   var voucher = bersihkanVoucher($("voucher").value);
   if (!unit) { tampilGalat("Nomor unit belum diisi."); $("unit").focus(); return; }
   if (!/^[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/.test(voucher)) {
-    tampilGalat("Kode voucher tidak sesuai format. Periksa kembali 8 karakternya."); $("voucher").focus(); return;
+    tampilGalat("Token tidak sesuai format. Periksa kembali 8 karakternya."); $("voucher").focus(); return;
   }
   var btn = $("btn-masuk");
-  btn.dataset.sibuk = "1"; btn.disabled = true; btn.textContent = "Memeriksa...";
-  function selesaiCek() { delete btn.dataset.sibuk; btn.textContent = "Masuk ke Bilik Suara"; hitungStatus(); }
+  btn.dataset.sibuk = "1"; btn.disabled = true; btn.textContent = "Memeriksa DPT...";
+  function selesaiCek() { delete btn.dataset.sibuk; btn.textContent = "Verifikasi dan Lanjut"; hitungStatus(); }
   kirimLogin(unit, voucher, function (hasil) {
     if (hasil && hasil.ok) {
       tokenWarga = hasil.token || "demo";
@@ -726,7 +722,7 @@ $("form-masuk").addEventListener("submit", function (e) {
       muatBilik(function (galat) { selesaiCek(); if (galat) { tokenWarga = null; tampilGalat(galat); } });
     } else {
       selesaiCek();
-      tampilGalat((hasil && hasil.pesan) || "Unit atau voucher tidak cocok.");
+      tampilGalat((hasil && hasil.pesan) || "Nomor unit atau token tidak cocok.");
     }
   });
 });
@@ -749,12 +745,12 @@ $("btn-tema").addEventListener("click", function () {
 });
 
 /* ============================== BILIK SUARA ============================== */
-var urutan = ["petunjuk", "pilih", "konfirmasi", "bukti"];
-var judulLangkah = { petunjuk: "Petunjuk", pilih: "Pilih calon", konfirmasi: "Konfirmasi", bukti: "Bukti memilih" };
+var urutan = ["petunjuk", "verifikasi", "pilih", "konfirmasi", "bukti"];
+var judulLangkah = { petunjuk: "Tata tertib", verifikasi: "Verifikasi DPT", pilih: "Pilih calon", konfirmasi: "Konfirmasi", bukti: "Bukti memilih" };
 var pilihan = null, terkirim = false, sisaDetik = 0, timerSesi = null;
 
 function muatBilik(selesai) {
-  function tampil() { tampilkanBilik(); selesai(null); }
+  function tampil() { siapkanBilik(); ke("pilih"); selesai(null); }
   if (!ADA_GAS) { tampil(); return; }
   RUN.withSuccessHandler(function (h) {
     if (!h || !h.ok) { selesai((h && h.pesan) || "Terjadi gangguan. Silakan coba lagi."); return; }
@@ -765,23 +761,29 @@ function muatBilik(selesai) {
     tampil();
   }).withFailureHandler(function () { selesai("Terjadi gangguan. Silakan coba lagi."); }).ambilBilik(tokenWarga);
 }
-function tampilkanBilik() {
+function siapkanBilik() {
   pilihan = null; terkirim = false;
   $("btn-kirim").disabled = false; $("btn-kirim").textContent = "Kirim Suara"; $("btn-ubah").disabled = false;
   $("t-umumkan").textContent = BCONF.umumkanHasilTeks;
   buatCalon();
   $("v-beranda").hidden = true; $("v-bilik").hidden = false;
   $("banner-pratinjau").hidden = !PRATINJAU;
-  if (!PRATINJAU && $("menu-utama")) $("menu-utama").hidden = true;      // saat memilih sungguhan, tidak ada tautan keluar
-  ke("petunjuk");
+}
+function tampilkanBilik() { siapkanBilik(); ke("petunjuk"); }          // pratinjau: mulai dari tata tertib
+function masukVoting() {                                              // voting sungguhan: tata tertib dulu, token diperiksa di langkah berikutnya
+  tokenWarga = null; BCONF.umumkanHasilTeks = teksUmum(); siapkanBilik(); ke("petunjuk", false);
 }
 function keluarBilik(pesan) {
   hentikanSesi(); tokenWarga = null; pilihan = null; terkirim = false;
-  $("v-bilik").hidden = true; $("v-beranda").hidden = false;
-  if ($("menu-utama")) $("menu-utama").hidden = false;
-  window.scrollTo(0, 0);
-  if (pesan) { tampilGalat(pesan); umumkan(pesan); $("galat").scrollIntoView && $("galat").scrollIntoView({ block: "center" }); }
-  $("unit").focus();
+  if (pesan) {                                                        // sesi habis, sudah memilih, dsb.: kembali ke verifikasi dengan pesan
+    $("v-beranda").hidden = true; $("v-bilik").hidden = false;
+    ke("verifikasi", false); tampilGalat(pesan); umumkan(pesan);
+    $("galat").scrollIntoView && $("galat").scrollIntoView({ block: "center" });
+    $("unit").focus();
+    return;
+  }
+  $("v-bilik").hidden = true; $("v-beranda").hidden = false;           // selesai memilih: kembali ke Beranda
+  aturMenu(); window.scrollTo(0, 0);
 }
 function teksVisiMisi(k) {
   if (k.visi && k.misi) return "Visi: " + k.visi + "\nMisi:\n" + k.misi.map(function (m, i) { return (i + 1) + ". " + m; }).join("\n");
@@ -846,15 +848,18 @@ function ke(nama, fokus) {
   if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
   urutan.forEach(function (n) { $("l-" + n).hidden = (n !== nama); });
   var i = urutan.indexOf(nama);
-  $("t-langkah").textContent = "Langkah " + (i + 1) + " dari 4: " + judulLangkah[nama];
+  $("t-langkah").textContent = "Langkah " + (i + 1) + " dari " + urutan.length + ": " + judulLangkah[nama];
   var bar = $("progres").children;
   for (var k = 0; k < bar.length; k++) bar[k].className = k <= i ? "sudah" : "";
   window.scrollTo(0, 0);
   if (fokus !== false) $("h-" + nama).focus();
-  umumkan("Langkah " + (i + 1) + " dari 4. " + judulLangkah[nama] + ".");
-  if (nama === "bukti") hentikanSesi(); else if (!timerSesi) mulaiSesi();
+  umumkan("Langkah " + (i + 1) + " dari " + urutan.length + ". " + judulLangkah[nama] + ".");
+  if (nama === "bukti") hentikanSesi(); else if (tokenWarga && !timerSesi) mulaiSesi();     // sesi baru berjalan setelah token terverifikasi
+  aturMenu();
 }
-$("btn-mulai").addEventListener("click", function () { ke("pilih"); });
+/* Menu utama disembunyikan hanya selama memilih (setelah token terverifikasi, sebelum suara terkirim). */
+function aturMenu() { var m = $("menu-utama"); if (m) m.hidden = !!tokenWarga && !PRATINJAU; }
+$("btn-mulai").addEventListener("click", function () { if (PRATINJAU) { ke("pilih"); } else { ke("verifikasi"); } });
 $("form-pilih").addEventListener("submit", function (e) {
   e.preventDefault();
   if (pilihan === null) {
@@ -956,7 +961,7 @@ function masukPratinjau() {
 function tampilkanBeranda() {
   $("v-muat").hidden = true; $("v-beranda").hidden = false;
   isiHalaman(); tampilSlogan(0); mulaiSlogan();
-  if (PRATINJAU) masukPratinjau();
+  if (PRATINJAU) masukPratinjau(); else if (VOTING) masukVoting();
 }
 var penjagaMuat = null;
 function muatPublik() {
@@ -975,10 +980,10 @@ $("btn-muat-ulang").addEventListener("click", muatPublik);
 
 if (ADA_GAS) { muatPublik(); } else { tampilkanBeranda(); }
 
-var HALAMAN_INI = (typeof PRATINJAU !== "undefined" && PRATINJAU) ? "bilik" : "beranda";
+var HALAMAN_INI = (typeof PRATINJAU !== "undefined" && PRATINJAU) ? "bilik" : (typeof VOTING !== "undefined" && VOTING) ? "voting" : "beranda";
 (function () {
   var m = document.getElementById("menu-utama"); if (!m) return;
-  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], bilik: ["?halaman=bilik", "index.html?halaman=bilik"], hasil: ["?halaman=hasil", "hasil.html"] };
+  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], voting: ["?halaman=voting", "index.html?halaman=voting"], hasil: ["?halaman=hasil", "hasil.html"] };
   var ini = HALAMAN_INI;
   [].forEach.call(m.querySelectorAll("a"), function (a) {
     var k = a.getAttribute("data-m");

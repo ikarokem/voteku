@@ -6,7 +6,7 @@
 <script src="gas-shim.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kenali Calon – Voteku</title>
+<title>Calon RT – Voteku</title>
 <style>
   :root {
     --hijau-900:#0b3d2a; --hijau-800:#0d5434; --hijau-700:#12633f; --hijau-600:#167a4b;
@@ -134,7 +134,7 @@
     </div>
     <div class="judul-bar">
       <p class="kecil" id="t-judul"></p>
-      <h1><span class="hm">Kenali</span> Calon</h1>
+      <h1><span class="hm">Calon</span> RT</h1>
       <p class="pem">Pelajari calon dan visi misinya, kapan saja, sebelum Anda yakin untuk memilih.</p>
     </div>
     <div class="alat tak-cetak" style="--kol:3" role="group" aria-label="Alat bantu"><a class="btn-alat" id="tautan-beranda" href="#" aria-label="Kembali ke beranda"><span class="ikon" aria-hidden="true">&#8592;</span><span class="t">Beranda</span></a><button type="button" class="btn-alat" id="btn-besar" aria-pressed="false" aria-label="Huruf lebih besar"><span class="ikon" aria-hidden="true">Aa</span><span class="t"><span class="p">Huruf </span>besar</span></button><button type="button" class="btn-alat" id="btn-cetak" aria-label="Cetak halaman ini"><span class="ikon" aria-hidden="true">&#128424;</span><span class="t">Cetak</span></button></div>
@@ -142,8 +142,8 @@
 </header>
 <nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div class="bungkus"><ul>
 <li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
-<li><a data-m="kandidat" href="#" aria-label="Kenali Calon"><span class="ikon" aria-hidden="true">&#128100;</span><span><span class="p">Kenali </span>Calon</span></a></li>
-<li><a data-m="bilik" href="#" aria-label="Coba Bilik Suara"><span class="ikon" aria-hidden="true">&#9745;</span><span><span class="p">Coba </span>Bilik<span class="p"> Suara</span></span></a></li>
+<li><a data-m="kandidat" href="#" aria-label="Calon RT"><span class="ikon" aria-hidden="true">&#128100;</span><span>Calon RT</span></a></li>
+<li><a data-m="voting" href="#" aria-label="Voting"><span class="ikon" aria-hidden="true">&#9745;</span><span>Voting</span></a></li>
 <li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
 </ul></div></nav>
 
@@ -179,12 +179,6 @@
       </div>
     </section>
 
-    <section class="ajakan tak-cetak" aria-labelledby="h-ajakan">
-      <h2 id="h-ajakan">Sudah yakin dengan pilihan Anda?</h2>
-      <p>Anda boleh kembali membaca halaman ini sebanyak yang diperlukan. Bila sudah siap, masuk ke Bilik Suara dengan nomor unit dan voucher.</p>
-      <p id="t-jadwal" style="font-weight:700"></p>
-      <a class="btn" id="tautan-masuk" href="index.html#h-masuk">Masuk ke Bilik Suara</a>
-    </section>
   </div>
 </main>
 
@@ -284,17 +278,15 @@ function berhenti() { if (bisaSuara) { try { speechSynthesis.cancel(); } catch (
 
 function render() {
   var c = CONFIG;
-  document.title = "Kenali Calon – " + c.judulPemilihan;
+  document.title = "Calon RT – " + c.judulPemilihan;
   var slot = $("logo-slot"); slot.innerHTML = "";
   if (c.logoUrl) { var im = el("img", "logo"); im.src = c.logoUrl; im.alt = "Logo " + c.provinsi; slot.appendChild(im); }
   else { var d = el("div", "logo-kosong", "Logo"); d.setAttribute("aria-hidden", "true"); slot.appendChild(d); }
   $("t-prov").textContent = c.provinsi;
   $("t-kel").textContent = c.kelurahan + (c.rusun ? " • " + c.rusun : "");
   $("t-judul").textContent = c.judulPemilihan;
-  $("t-jadwal").textContent = c.teksJadwal;
   $("t-footer").textContent = c.teksFooter;
   $("tautan-beranda").href = c.urlBeranda; $("tautan-beranda").target = "_top";
-  $("tautan-masuk").href = c.urlBeranda; $("tautan-masuk").target = "_top";
 
   $("belum-tayang").hidden = !!c.tayang;
   $("isi-calon").hidden = !c.tayang;
@@ -383,7 +375,7 @@ if (ADA_GAS) { CONFIG.kandidat = []; CONFIG.tayang = false; $("belum-tayang").hi
 var HALAMAN_INI = "kandidat";
 (function () {
   var m = document.getElementById("menu-utama"); if (!m) return;
-  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], bilik: ["?halaman=bilik", "index.html?halaman=bilik"], hasil: ["?halaman=hasil", "hasil.html"] };
+  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], voting: ["?halaman=voting", "index.html?halaman=voting"], hasil: ["?halaman=hasil", "hasil.html"] };
   var ini = HALAMAN_INI;
   [].forEach.call(m.querySelectorAll("a"), function (a) {
     var k = a.getAttribute("data-m");
