@@ -257,6 +257,21 @@
           <p class="galat" id="galat-jadwal" role="alert" hidden></p>
           <button type="submit" class="tombol">Simpan jadwal</button>
         </form>
+        <form class="kartu" id="form-sementara" novalidate>
+          <h3 style="margin-top:0">Hasil sementara (opsional)</h3>
+          <label style="display:flex;gap:12px;align-items:flex-start;margin:0;cursor:pointer">
+            <input type="checkbox" id="sem-aktif" style="width:28px;height:28px;flex:none;accent-color:#12633f" aria-describedby="bantu-sem">
+            <span>Izinkan warga melihat hasil sementara sebelum pemungutan ditutup
+              <span class="bantu" id="bantu-sem" style="display:block;margin:4px 0 0">Hasil final tetap baru terbuka pada jam pengumuman. Hasil sementara hanya angka perolehan sementara dan diberi tanda "belum final".</span>
+            </span>
+          </label>
+          <label for="sem-min">Tampilkan angka setelah suara masuk minimal</label>
+          <p class="bantu">Agar pilihan satu-dua orang tidak dapat ditebak, angka baru tampil bila suara yang masuk sudah sebanyak ini (5 sampai 200).</p>
+          <input type="text" id="sem-min" inputmode="numeric" value="20">
+          <p class="kunci">Pertimbangkan dulu: hasil sementara dapat memengaruhi pemilih yang belum memilih. Bila dipakai, umumkan kepada warga sebelumnya.</p>
+          <p class="galat" id="galat-sem" role="alert" hidden></p>
+          <button type="submit" class="tombol">Simpan pengaturan hasil sementara</button>
+        </form>
       </section>
 
       <!-- Kandidat -->
@@ -1185,6 +1200,23 @@ $("form-sandi2").addEventListener("submit", function (e) {
 function renderLog() {
   $("tb-log").innerHTML = state.log.map(function (l) { return "<tr><td>" + esc(l.waktu) + "</td><td>" + esc(l.aksi) + (l.pelaku ? " (" + esc(l.pelaku) + ")" : "") + "</td><td>" + esc(l.rincian) + "</td></tr>"; }).join("") || "<tr><td colspan='3'>Belum ada catatan.</td></tr>";
 }
+
+/* ---- Hasil sementara (opsional) ---- */
+var _petakan0 = petakan;
+petakan = function (d) { _petakan0(d); state.sementara = !!d.sementara; state.sementaraMin = d.sementaraMin || 20; };
+var _isiJadwal0 = isiJadwal;
+isiJadwal = function () { _isiJadwal0(); $("sem-aktif").checked = !!state.sementara; $("sem-min").value = state.sementaraMin || 20; };
+$("form-sementara").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var g = $("galat-sem"); g.hidden = true;
+  var m = parseInt($("sem-min").value, 10);
+  if (!(m >= 5 && m <= 200)) { g.textContent = "Isi angka antara 5 dan 200."; g.hidden = false; return; }
+  var aktif = $("sem-aktif").checked;
+  rpc("adminSimpanSementara", [aktif, m], function (h) {
+    if (h.ok) selesaiAksi(aktif ? "Hasil sementara dibuka untuk warga." : "Hasil sementara ditutup.");
+    else gagal(h, g);
+  });
+});
 </script>
 </body>
 </html>

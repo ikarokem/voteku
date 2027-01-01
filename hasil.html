@@ -111,6 +111,11 @@
     #berita-acara .ttd { display:grid; grid-template-columns:repeat(3,1fr); gap:10pt; margin-top:28pt; text-align:center; break-inside:avoid; }
     #berita-acara .ttd .garis { margin-top:48pt; }
   }
+  .tab-hasil { display:flex; gap:8px; margin:0 0 14px; }
+  .tab-hasil button { flex:1; min-height:48px; padding:10px 8px; font:inherit; font-weight:800; border:2px solid #12633f; background:#fff; color:#12633f; border-radius:12px; cursor:pointer; }
+  .tab-hasil button[aria-selected="true"] { background:#12633f; color:#fff; }
+  .tab-hasil button:focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  .spanduk-sem { margin:0 0 14px; padding:12px 14px; border:2px solid #9a6700; background:#fff8e1; color:#4d3200; border-radius:12px; }
 
   nav.menu-utama { margin-top: 14px; }
   nav.menu-utama ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -178,6 +183,16 @@
 
 <main id="isi" class="bungkus">
 
+  <!-- Pilihan tampilan: hanya muncul bila admin mengaktifkan hasil sementara -->
+  <div class="tab-hasil" id="tab-hasil" role="tablist" aria-label="Pilih jenis hasil" hidden>
+    <button type="button" role="tab" id="tab-sem" aria-selected="true" aria-controls="panel-sem">Hasil Sementara</button>
+    <button type="button" role="tab" id="tab-fin" aria-selected="false" aria-controls="terkunci" tabindex="-1">Hasil Final</button>
+  </div>
+  <section class="kartu" id="panel-sem" role="tabpanel" aria-labelledby="tab-sem" hidden>
+    <h2 id="h-pesan-sem" tabindex="-1">Hasil sementara</h2>
+    <p id="t-pesan-sem"></p>
+  </section>
+
   <!-- Terkunci -->
   <section class="kartu terkunci" id="terkunci" aria-labelledby="h-terkunci" hidden>
     <div class="gembok" aria-hidden="true">
@@ -193,6 +208,7 @@
 
   <!-- Terbuka -->
   <div id="terbuka" hidden>
+    <p class="spanduk-sem" id="spanduk-sem" role="status" hidden><strong>HASIL SEMENTARA, BELUM FINAL.</strong> <span id="t-spanduk-sem"></span></p>
     <section class="kartu" aria-labelledby="h-hasil">
       <h2 id="h-hasil" tabindex="-1">Ringkasan hasil</h2>
       <p class="ringkas" id="t-ringkas"></p>
@@ -224,7 +240,7 @@
       <p id="t-partisipasi" style="margin:4px 0 0"></p>
     </section>
 
-    <section class="kartu" aria-labelledby="h-unduh">
+    <section class="kartu" id="kartu-unduh" aria-labelledby="h-unduh">
       <h2 id="h-unduh">Unduh hasil</h2>
       <p class="bantu">Untuk arsip dan berita acara panitia.</p>
       <div class="unduh">
@@ -331,7 +347,7 @@ function dataContoh(kasus) {
   return d;
 }
 
-var hasil = null, timerHitung = null, sudahDibuka = false;
+var hasil = null, timerHitung = null, sudahDibuka = false, modeSem = false, tabSem = true, semR = null, timerSem = null;
 function $(id) { return document.getElementById(id); }
 function el(tag, kelas, teks) { var e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; }
 function umumkan(teks) { var a = $("pengumuman"); a.textContent = ""; setTimeout(function () { a.textContent = teks; }, 60); }
@@ -362,7 +378,11 @@ function ambilHasil(cb) {
     }).withFailureHandler(function () { cb({ galat: true }); }).ambilHasilPublik();
   } else {
     setTimeout(function () {
-      if (sekarang() < bukaPada()) cb({ terkunci: true, bukaPada: CONFIG.umumkanHasil });
+      if (sekarang() < bukaPada()) {
+        var dc = dataContoh("biasa"); dc.suara.forEach(function (k) { k.jumlah = Math.round(k.jumlah / 2); }); dc.kosong = 5;
+        dc.kkSudahMemilih = dc.suara.reduce(function (a, k) { return a + k.jumlah; }, 5);
+        cb({ terkunci: true, bukaPada: CONFIG.umumkanHasil, sementara: { aktif: true, min: 20, masuk: dc.kkSudahMemilih, diperbarui: Date.now(), data: dc } });
+      }
       else cb({ terkunci: false, data: dataContoh($("sim-kasus").value) });
     }, 200);
   }
@@ -370,10 +390,48 @@ function ambilHasil(cb) {
 function muat() {
   ambilHasil(function (r) {
     if (r && r.galat) { $("terkunci").hidden = false; $("terbuka").hidden = true; $("t-hitung").textContent = "Gagal memuat. Muat ulang halaman ini."; return; }
-    if (r.terkunci) { tampilTerkunci(); }
-    else { hasil = r.data; tampilTerbuka(); }
+    if (timerSem) { clearInterval(timerSem); timerSem = null; }
+    if (r.terkunci) {
+      semR = r.sementara && r.sementara.aktif ? r.sementara : null;
+      $("tab-hasil").hidden = !semR;
+      if (semR && tabSem) tampilSementara(); else { modeSem = false; $("panel-sem").hidden = true; tampilTerkunci(); }
+    }
+    else { semR = null; modeSem = false; $("tab-hasil").hidden = true; $("panel-sem").hidden = true; hasil = r.data; tampilTerbuka(); }
   });
 }
+
+/* ------------------------- Hasil sementara (opsional) ------------------------- */
+function aturTab() {
+  $("tab-sem").setAttribute("aria-selected", tabSem ? "true" : "false"); $("tab-sem").tabIndex = tabSem ? 0 : -1;
+  $("tab-fin").setAttribute("aria-selected", tabSem ? "false" : "true"); $("tab-fin").tabIndex = tabSem ? -1 : 0;
+}
+function tampilSementara() {
+  aturTab(); modeSem = true;
+  if (timerHitung) { clearInterval(timerHitung); timerHitung = null; }
+  $("terkunci").hidden = true;
+  if (semR && semR.data) {
+    $("panel-sem").hidden = true; hasil = semR.data; tampilTerbuka();
+    var w = semR.diperbarui ? new Date(semR.diperbarui) : sekarang();
+    $("t-spanduk-sem").textContent = "Angka ini hanya dari suara yang sudah masuk (" + angka(semR.masuk) + " suara) dan dapat berubah sampai pemungutan ditutup. Hasil final diumumkan " + tanggalPanjang(bukaPada()) + ". Diperbarui pukul " +
+      new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }).format(w).replace(/:/g, ".") + " WIB.";
+    $("spanduk-sem").hidden = false; $("kartu-unduh").hidden = true; $("t-cocok").hidden = true;
+  } else {
+    $("terbuka").hidden = true; $("panel-sem").hidden = false;
+    $("t-pesan-sem").textContent = !semR ? "" : semR.belumMulai ? "Pemungutan suara belum dimulai, jadi belum ada hasil sementara."
+      : "Hasil sementara belum ditampilkan. Angka baru muncul setelah sedikitnya " + semR.min + " suara masuk, agar pilihan warga tetap rahasia. Saat ini suara yang masuk belum mencapai batas itu.";
+  }
+  timerSem = setInterval(muat, 20000);       // segarkan otomatis; server yang menentukan isinya
+}
+function pilihTab(sem) {
+  tabSem = sem;
+  if (sem) { tampilSementara(); }
+  else { modeSem = false; if (timerSem) { clearInterval(timerSem); timerSem = null; } aturTab(); $("panel-sem").hidden = true; $("terbuka").hidden = true; tampilTerkunci(); }
+}
+$("tab-sem").addEventListener("click", function () { pilihTab(true); });
+$("tab-fin").addEventListener("click", function () { pilihTab(false); });
+$("tab-hasil").addEventListener("keydown", function (e) {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); pilihTab(!tabSem); (tabSem ? $("tab-sem") : $("tab-fin")).focus(); }
+});
 
 /* ------------------------------ Terkunci ------------------------------- */
 function teksSisa(ms) {
@@ -414,6 +472,7 @@ function hitungHasil(d) {
 function tampilTerbuka() {
   var d = hasil, h = hitungHasil(d);
   $("terkunci").hidden = true; $("terbuka").hidden = false;
+  if (!modeSem) { $("spanduk-sem").hidden = true; $("kartu-unduh").hidden = false; }
   if (timerHitung) { clearInterval(timerHitung); timerHitung = null; }
   var urut = d.suara.slice().sort(function (a, b) { return a.no - b.no; });
 
@@ -423,13 +482,13 @@ function tampilTerbuka() {
   if (h.totalMasuk === 0) {
     r.appendChild(document.createTextNode("Belum ada suara yang masuk."));
   } else if (h.seri) {
-    r.appendChild(document.createTextNode("Suara terbanyak sama: "));
+    r.appendChild(document.createTextNode(modeSem ? "Sementara, suara terbanyak sama: " : "Suara terbanyak sama: "));
     var st = el("strong", "", h.pemenang.map(function (k) { return "Nomor " + k.no + ", " + k.nama; }).join(" dan "));
     r.appendChild(st);
     r.appendChild(document.createTextNode(", masing-masing " + angka(h.terbanyak) + " suara (" + fmtPersen(persen(h.terbanyak, h.totalMasuk)) + " persen). Panitia menentukan langkah berikutnya sesuai aturan yang disepakati. "));
   } else {
     var w = h.pemenang[0];
-    r.appendChild(document.createTextNode("Suara terbanyak diperoleh calon "));
+    r.appendChild(document.createTextNode(modeSem ? "Sementara unggul calon " : "Suara terbanyak diperoleh calon "));
     r.appendChild(el("strong", "", "Nomor " + w.no + ", " + w.nama));
     r.appendChild(document.createTextNode(", yaitu " + angka(w.jumlah) + " suara atau " + fmtPersen(persen(w.jumlah, h.totalMasuk)) + " persen. "));
   }
@@ -472,7 +531,7 @@ function tampilTerbuka() {
   bar.style.width = Math.min(100, pp) + "%"; bar.setAttribute("aria-valuenow", Math.round(pp));
   $("t-partisipasi").textContent = angka(h.totalMasuk) + " dari " + angka(d.totalKK) + " KK menggunakan hak pilih (" + fmtPersen(pp) + " persen). Belum memilih: " + angka(Math.max(0, d.totalKK - h.totalMasuk)) + " KK.";
 
-  if (!sudahDibuka) { sudahDibuka = true; umumkan("Hasil pemilihan sudah diumumkan. " + $("t-ringkas").textContent); }
+  if (!sudahDibuka && !modeSem) { sudahDibuka = true; umumkan("Hasil pemilihan sudah diumumkan. " + $("t-ringkas").textContent); }
 }
 
 /* ------------------------------- Unduhan ------------------------------- */
