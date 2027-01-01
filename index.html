@@ -25,8 +25,7 @@
     --titik: rgba(18, 99, 63, .14);
     --aksen: var(--hijau-700);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-tema="terang"]) {
+  :root[data-tema="gelap"] {
       --latar: #0c1812;
       --kartu: #13261c;
       --teks: #eaf6ee;
@@ -38,7 +37,6 @@
       --titik: rgba(201, 242, 107, .10);
     --aksen: var(--lime);
     }
-  }
   :root[data-tema="gelap"] {
     --latar: #0c1812;
     --kartu: #13261c;
@@ -90,7 +88,7 @@
     display: grid; place-items: center;
     background: var(--hijau-100); color: var(--hijau-700);
     border: 2px dashed var(--hijau-600);
-    font-weight: 700; font-size: .8rem; text-align: center; line-height: 1.1;
+    font-weight: 700; font-size: 0.880rem; text-align: center; line-height: 1.1;
   }
   .kop-teks { text-align: left; }
   .kop-teks .prov {
@@ -153,10 +151,10 @@
   .tanggal-kartu .tahun { margin: 8px 0 0; font-weight: 600; color: var(--teks-lembut); }
   .tanggal-kartu .jam { margin: 10px 0 0; font-weight: 700; color: var(--hijau-700); }
   :root[data-tema="gelap"] .tanggal-kartu .jam { color: var(--lime); }
-  @media (prefers-color-scheme: dark) { :root:not([data-tema="terang"]) .tanggal-kartu .jam { color: var(--lime); } }
+  :root[data-tema="gelap"] .tanggal-kartu .jam { color: var(--lime); }
   .status {
     display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 999px;
-    font-size: .95rem; font-weight: 700; background: var(--hijau-700); color: #fff;
+    font-size: 1.000rem; font-weight: 700; background: var(--hijau-700); color: #fff;
   }
   .status[data-s="belum"] { background: #6b5a00; }
   .status[data-s="selesai"] { background: #5a2d2d; }
@@ -238,7 +236,7 @@
   .slogan-titik { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
   .slogan-titik span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.35); }
   .slogan-titik span[aria-current="true"] { background: var(--lime); }
-  .hak { margin: 18px 0 0; text-align: center; font-size: .95rem; color: #cfe9da; }
+  .hak { margin: 18px 0 0; text-align: center; font-size: 1.000rem; color: #cfe9da; }
 
   .fade { animation: muncul .5s ease; }
   @keyframes muncul { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -252,7 +250,7 @@
     margin-top: 16px; background: linear-gradient(135deg, var(--hijau-600), var(--hijau-800));
     color: #fff; border-radius: 24px; padding: 16px 20px;
   }
-  .judul-bar p { margin: 0; font-size: .95rem; color: #e8f8ee; }
+  .judul-bar p { margin: 0; font-size: 1.000rem; color: #e8f8ee; }
   .judul-bar h1 { margin: 2px 0 0; font-size: 1.45rem; line-height: 1.2; }
 
   .langkah { margin: 14px 0 0; font-weight: 700; color: var(--aksen); }
@@ -283,7 +281,7 @@
   .foto { width: 88px; height: 88px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--hijau-100); color: var(--aksen); font-weight: 800; font-size: 1.8rem; border: 3px solid var(--hijau-600); overflow: hidden; }
   .foto img { width: 100%; height: 100%; object-fit: cover; }
   .nama { font-weight: 800; font-size: 1.2rem; line-height: 1.25; }
-  .nama small { display: block; font-weight: 600; font-size: .95rem; color: var(--teks-lembut); }
+  .nama small { display: block; font-weight: 600; font-size: 1.000rem; color: var(--teks-lembut); }
   .tanda-dipilih { display: none; margin-left: auto; font-weight: 800; color: var(--aksen); }
   .calon.dipilih .tanda-dipilih { display: inline; }
   .aksi-calon { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
@@ -311,7 +309,7 @@
 
 
   nav.menu-utama { margin-top: 14px; }
-  nav.menu-utama ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  nav.menu-utama ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
   nav.menu-utama a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--garis, #b7cfc0); background: var(--kartu, #fff); color: var(--teks, #10231a); font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; }
   nav.menu-utama .ikon { font-size: 1.15rem; line-height: 1; }
   nav.menu-utama a:hover { border-color: var(--hijau-600, #167a4b); }
@@ -323,41 +321,56 @@
     nav.menu-utama a { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; }
   }
 
-  .alat { display: grid !important; grid-template-columns: repeat(var(--kol, 4), 1fr); gap: 8px; margin-top: 14px; }
-  .alat.alat-warga { margin: 12px auto 0; }
-  .btn-alat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; }
-  .btn-alat .ikon { font-size: 1.15rem; line-height: 1; }
-  .btn-alat:hover { border-color: var(--hijau-600, #167a4b); }
-  .btn-alat[aria-pressed="true"] { background: var(--hijau-700, #12633f); color: #fff; }
-  .btn-alat[disabled] { opacity: .5; cursor: not-allowed; }
-  html.besar { font-size: 125%; }
-  .btn-alat .p { display: none; }
-  @media (min-width: 640px) { .btn-alat .p { display: inline; } .btn-alat { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; } }
+  html { font-size: 106.25%; scroll-padding-top: 120px; }
+  html.besar { font-size: 128%; }
+  .bar-tetap { position: sticky; top: 0; z-index: 30; background: var(--latar, #f4faf3); border-bottom: 2px solid var(--garis, #b7cfc0); padding: 6px 0 8px; box-shadow: 0 2px 8px rgba(0,0,0,.10); }
+  .bar-tetap .kop-baris { display: flex; align-items: center; gap: 10px; }
+  .bar-tetap .logo, .bar-tetap .logo-kosong { width: 44px; height: 44px; flex: none; }
+  .bar-tetap .logo-kosong { font-size: .62rem; }
+  .bar-tetap .kop-teks { flex: 1; min-width: 0; text-align: left; }
+  .bar-tetap .kop-teks .prov { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+  .bar-tetap .kop-teks .kel { margin: 1px 0 0; font-size: 13px; line-height: 1.2; font-weight: 600; color: var(--teks-lembut, #3f5a4c); }
+  .ikon-alat { display: flex; gap: 6px; flex: none; }
+  .ikon-bar { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 800; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+  .ikon-bar:hover { border-color: var(--hijau-600, #167a4b); }
+  .ikon-bar[aria-pressed="true"] { background: var(--hijau-700, #12633f); color: #fff; }
+  .ikon-bar:focus-visible { outline: 4px solid var(--lime, #c9f26b); outline-offset: 2px; box-shadow: 0 0 0 2px var(--hijau-900, #0b3d2a); }
+  .bar-tetap nav.menu-utama { margin-top: 6px; }
+  .bar-tetap nav.menu-utama ul { gap: 6px; }
+  .bar-tetap nav.menu-utama a { min-height: 44px; padding: 2px; border-radius: 14px; font-size: .72rem; gap: 0; letter-spacing: -.01em; }
+  .bar-tetap nav.menu-utama .ikon { font-size: 1.05rem; }
+  @media (min-width: 640px) { .bar-tetap nav.menu-utama a { min-height: 44px; font-size: 1rem; } .bar-tetap .kop-teks .prov { font-size: 14px; } .bar-tetap .kop-teks .kel { font-size: 15px; } }
+  .calon-alat { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+  .btn-cetak-calon { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 700; cursor: pointer; }
+  .btn-cetak-calon:hover { border-color: var(--hijau-600, #167a4b); }
+  @media print { .bar-tetap { display: none !important; } body.cetak-satu article.calon:not(.pilih-cetak), body.cetak-satu nav.loncat, body.cetak-satu .bandingkan { display: none !important; } }
 </style>
+<script>try{var _r=document.documentElement,_t=localStorage.getItem("voteku_tema");if(!_t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)_t="gelap";_r.setAttribute("data-tema",_t==="gelap"?"gelap":"terang");if(localStorage.getItem("voteku_besar")==="1")_r.classList.add("besar");}catch(e){document.documentElement.setAttribute("data-tema","terang");}</script>
 </head>
 <body>
 <a class="lompat" href="#isi">Lompat ke isi halaman</a>
 <div id="pengumuman" class="sr-saja" aria-live="polite" aria-atomic="true"></div>
 
-<header class="kop">
-  <div class="bungkus">
-    <div class="kop-baris">
-      <div id="logo-slot"></div>
-      <div class="kop-teks">
-        <p class="prov" id="t-prov"></p>
-        <p class="kel" id="t-kel"></p>
-      </div>
-    </div>
-  </div>
-</header>
-<nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div class="bungkus"><ul>
+
+
+<div class="bar-tetap tak-cetak" id="bar-tetap">
+<div class="bungkus">
+<div class="kop-baris">
+<div id="logo-slot"></div>
+<div class="kop-teks"><p class="prov" id="t-prov"></p><p class="kel" id="t-kel"></p></div>
+<div class="ikon-alat" role="group" aria-label="Tampilan">
+<button type="button" class="ikon-bar" id="btn-tema" aria-pressed="false" aria-label="Ganti ke mode gelap"><span id="ikon-tema" aria-hidden="true">&#127769;</span></button>
+<button type="button" class="ikon-bar" id="btn-besar" aria-pressed="false" aria-label="Perbesar huruf"><span id="ikon-besar" aria-hidden="true">A+</span></button>
+</div>
+</div>
+<nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div><ul>
 <li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
 <li><a data-m="kandidat" href="#" aria-label="Calon RT"><span class="ikon" aria-hidden="true">&#128100;</span><span>Calon RT</span></a></li>
+<li><a data-m="daftar" href="#" aria-label="Daftar DPT"><span class="ikon" aria-hidden="true">&#128221;</span><span>DPT</span></a></li>
 <li><a data-m="voting" href="#" aria-label="Voting"><span class="ikon" aria-hidden="true">&#9745;</span><span>Voting</span></a></li>
 <li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
-</ul></div></nav>
-<div class="bungkus"><div class="alat alat-warga tak-cetak" style="--kol:2" role="group" aria-label="Alat bantu"><button type="button" class="btn-alat" id="btn-besar" aria-pressed="false" aria-label="Huruf lebih besar"><span class="ikon" aria-hidden="true">Aa</span><span class="t"><span class="p">Huruf </span>besar</span></button><button type="button" class="btn-alat" id="btn-tema" aria-pressed="false" aria-label="Ganti mode terang atau gelap"><span class="ikon" aria-hidden="true">&#127769;</span><span class="t">Mode gelap</span></button></div></div>
-
+</ul></div></nav></div>
+</div>
 <main class="bungkus" id="v-muat" role="status" aria-live="polite">
   <p id="t-muat">Memuat halaman...</p>
   <button type="button" class="tombol" id="btn-muat-ulang" hidden>Muat ulang</button>
@@ -410,6 +423,43 @@
 
   <p class="info-aman" style="text-align:center"><a id="tautan-hasil" href="#">Lihat hasil pemilihan</a> &nbsp;&bull;&nbsp; <a id="tautan-panitia" href="#">Masuk panitia</a></p>
 </main>
+</div>
+
+<div id="v-daftar" hidden>
+  <div class="bungkus">
+    <div class="judul-bar"><p>Pendaftaran pemilih</p><h1>Daftar DPT</h1></div>
+    <div class="login">
+      <h2 id="h-daftar" tabindex="-1">Daftarkan keluarga Anda</h2>
+      <p class="petunjuk">Isi data kepala keluarga. Panitia akan mencocokkannya dengan KK asli, lalu Anda mendapat voucher untuk memilih. <strong>Mengisi formulir ini belum berarti Anda terdaftar sebagai pemilih</strong> sampai panitia memverifikasi.</p>
+      <form id="form-daftar" novalidate autocomplete="off">
+        <label for="d-unit">Nomor unit</label>
+        <p class="bantu" id="bantu-d-unit">Contoh: A-1205. Tanda strip, spasi, dan nol di depan boleh dilewati.</p>
+        <input type="text" id="d-unit" name="unit" autocapitalize="characters" spellcheck="false" aria-describedby="bantu-d-unit" required>
+
+        <label for="d-nama">Nama kepala keluarga (sesuai KK)</label>
+        <input type="text" id="d-nama" name="nama" maxlength="80" autocomplete="name" required>
+
+        <label for="d-wa">Nomor WhatsApp (boleh dikosongkan)</label>
+        <p class="bantu" id="bantu-d-wa">Dipakai panitia untuk mengirim voucher bila Anda memilih dikirim lewat WhatsApp.</p>
+        <input type="tel" id="d-wa" name="wa" inputmode="numeric" maxlength="20" aria-describedby="bantu-d-wa">
+
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Situs web<input type="text" id="d-web" name="web" tabindex="-1" autocomplete="off"></label></div>
+
+        <p id="galat-daftar" class="galat" role="alert" hidden></p>
+        <button type="submit" class="tombol" id="btn-daftar">Kirim Pendaftaran</button>
+      </form>
+      <div id="daftar-selesai" hidden>
+        <h3 id="h-daftar-selesai" tabindex="-1">Pendaftaran terkirim</h3>
+        <p id="t-daftar-selesai"></p>
+        <button type="button" class="tombol" id="btn-daftar-lagi">Daftarkan unit lain</button>
+      </div>
+      <div id="daftar-tutup" class="bantuan" role="note" hidden>
+        <h3>Pendaftaran mandiri sedang ditutup</h3>
+        <p>Untuk didaftarkan sebagai pemilih, silakan datang ke meja panitia dengan membawa KK asli.</p>
+      </div>
+      <p class="info-aman">Data Anda hanya dipakai panitia untuk daftar pemilih dan tidak dibagikan.</p>
+    </div>
+  </div>
 </div>
 
 <div id="v-bilik" hidden>
@@ -574,6 +624,7 @@ document.addEventListener("click", function (ev) {
 });
 var BASE = "";
 var PRATINJAU = /[?&]halaman=bilik(&|$)/.test(location.search);   // ?halaman=bilik: contoh voting, suara TIDAK dikirim
+var DAFTAR = /[?&]halaman=daftar(&|$)/.test(location.search);          // ?halaman=daftar: pendaftaran DPT mandiri
 var VOTING = /[?&]halaman=voting(&|$)/.test(location.search);         // ?halaman=voting: halaman voting sungguhan (tata tertib, verifikasi, pilih, kirim)
 var ADA_GAS = !!(window.google && google.script && google.script.run);
 var offsetWaktu = 0;           // selisih jam server dengan jam perangkat
@@ -587,7 +638,7 @@ var CONFIG = {
   umumkanHasil: "2026-12-21T21:00",
   slogan: ["Satu suara, satu harapan untuk lingkungan kita.", "Memilih dengan hati nurani, menjaga kebersamaan.", "Jujur, adil, dan rahasia demi rusun yang rukun."],
   gantiSloganDetik: 8, teksFooter: "Voteku • Pemilihan jujur, adil, dan rahasia",
-  bantuanWa: "", bantuanLokasi: "", bantuanJam: "", kandidatTayang: true
+  bantuanWa: "", bantuanLokasi: "", bantuanJam: "", kandidatTayang: true, daftarBuka: !ADA_GAS
 };
 var BCONF = {
   sesiMenit: 10, peringatanDetik: 60, umumkanHasilTeks: "",
@@ -734,14 +785,34 @@ function kirimLogin(unit, voucher, selesai) {
   } else { setTimeout(function () { selesai({ ok: true, token: "demo" }); }, 400); }
 }
 
-/* ------------------------------ Mode tema ------------------------------ */
-$("btn-tema").addEventListener("click", function () {
-  var root = document.documentElement;
-  var gelapSistem = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
-  var kini = root.getAttribute("data-tema") || (gelapSistem ? "gelap" : "terang");
-  var baru = kini === "gelap" ? "terang" : "gelap";
-  root.setAttribute("data-tema", baru);
-  this.setAttribute("aria-pressed", String(baru === "gelap"));
+/* ============================ DAFTAR DPT MANDIRI ============================ */
+function masukDaftar() {
+  $("v-beranda").hidden = true; $("v-daftar").hidden = false;
+  var buka = !!CONFIG.daftarBuka;
+  $("form-daftar").hidden = !buka; $("daftar-tutup").hidden = buka; $("daftar-selesai").hidden = true;
+  window.scrollTo(0, 0); $("h-daftar").focus();
+}
+$("form-daftar").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var g = $("galat-daftar"); g.hidden = true;
+  var unit = $("d-unit").value.trim(), nama = $("d-nama").value.trim(), wa = $("d-wa").value.trim(), web = $("d-web").value;
+  function salah(t, el) { g.textContent = t; g.hidden = false; umumkan(t); if (el) el.focus(); }
+  if (!unit) { salah("Nomor unit belum diisi.", $("d-unit")); return; }
+  if (nama.length < 3) { salah("Nama kepala keluarga belum diisi (minimal 3 huruf).", $("d-nama")); return; }
+  var b = $("btn-daftar"); b.disabled = true; b.textContent = "Mengirim...";
+  function selesai(h) {
+    b.disabled = false; b.textContent = "Kirim Pendaftaran";
+    if (h && h.ok) {
+      $("form-daftar").hidden = true; $("daftar-selesai").hidden = false; $("t-daftar-selesai").textContent = h.pesan || "Pendaftaran diterima.";
+      umumkan($("t-daftar-selesai").textContent); $("h-daftar-selesai").focus(); window.scrollTo(0, 0);
+    } else if (h && h.kode === "tutup") { $("form-daftar").hidden = true; $("daftar-tutup").hidden = false; }
+    else salah((h && h.pesan) || "Pendaftaran belum dapat dikirim. Coba lagi.");
+  }
+  if (ADA_GAS) RUN.withSuccessHandler(selesai).withFailureHandler(function () { selesai({ ok: false, pesan: "Terjadi gangguan. Periksa sambungan internet lalu coba lagi." }); }).daftarDpt(unit, nama, wa, web);
+  else setTimeout(function () { selesai({ ok: true, pesan: "Pendaftaran diterima (contoh). Bawa KK asli ke meja panitia." }); }, 400);
+});
+$("btn-daftar-lagi").addEventListener("click", function () {
+  $("form-daftar").reset(); $("form-daftar").hidden = false; $("daftar-selesai").hidden = true; $("d-unit").focus();
 });
 
 /* ============================== BILIK SUARA ============================== */
@@ -961,7 +1032,7 @@ function masukPratinjau() {
 function tampilkanBeranda() {
   $("v-muat").hidden = true; $("v-beranda").hidden = false;
   isiHalaman(); tampilSlogan(0); mulaiSlogan();
-  if (PRATINJAU) masukPratinjau(); else if (VOTING) masukVoting();
+  if (PRATINJAU) masukPratinjau(); else if (VOTING) masukVoting(); else if (DAFTAR) masukDaftar();
 }
 var penjagaMuat = null;
 function muatPublik() {
@@ -980,10 +1051,10 @@ $("btn-muat-ulang").addEventListener("click", muatPublik);
 
 if (ADA_GAS) { muatPublik(); } else { tampilkanBeranda(); }
 
-var HALAMAN_INI = (typeof PRATINJAU !== "undefined" && PRATINJAU) ? "bilik" : (typeof VOTING !== "undefined" && VOTING) ? "voting" : "beranda";
+var HALAMAN_INI = (typeof PRATINJAU !== "undefined" && PRATINJAU) ? "bilik" : (typeof VOTING !== "undefined" && VOTING) ? "voting" : (typeof DAFTAR !== "undefined" && DAFTAR) ? "daftar" : "beranda";
 (function () {
   var m = document.getElementById("menu-utama"); if (!m) return;
-  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], voting: ["?halaman=voting", "index.html?halaman=voting"], hasil: ["?halaman=hasil", "hasil.html"] };
+  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], daftar: ["?halaman=daftar", "index.html?halaman=daftar"], voting: ["?halaman=voting", "index.html?halaman=voting"], hasil: ["?halaman=hasil", "hasil.html"] };
   var ini = HALAMAN_INI;
   [].forEach.call(m.querySelectorAll("a"), function (a) {
     var k = a.getAttribute("data-m");
@@ -993,11 +1064,21 @@ var HALAMAN_INI = (typeof PRATINJAU !== "undefined" && PRATINJAU) ? "bilik" : (t
 })();
 
 (function () {
-  var b = document.getElementById("btn-besar"); if (!b) return;
-  b.addEventListener("click", function () {
-    var on = document.documentElement.classList.toggle("besar");
-    this.setAttribute("aria-pressed", String(on)); this.querySelector(".t").innerHTML = on ? '<span class="p">Huruf </span>biasa' : '<span class="p">Huruf </span>besar';
-  });
+  var root = document.documentElement, bt = document.getElementById("btn-tema"), bb = document.getElementById("btn-besar");
+  function simpan(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function tema() {
+    var g = root.getAttribute("data-tema") === "gelap";
+    bt.setAttribute("aria-pressed", String(g)); bt.setAttribute("aria-label", g ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+    document.getElementById("ikon-tema").innerHTML = g ? "&#9728;&#65039;" : "&#127769;";
+  }
+  function besar() {
+    var b = root.classList.contains("besar");
+    bb.setAttribute("aria-pressed", String(b)); bb.setAttribute("aria-label", b ? "Perkecil huruf" : "Perbesar huruf");
+    document.getElementById("ikon-besar").textContent = b ? "A\u2212" : "A+";
+  }
+  bt.addEventListener("click", function () { var g = root.getAttribute("data-tema") !== "gelap"; root.setAttribute("data-tema", g ? "gelap" : "terang"); simpan("voteku_tema", g ? "gelap" : "terang"); tema(); });
+  bb.addEventListener("click", function () { var b = root.classList.toggle("besar"); simpan("voteku_besar", b ? "1" : "0"); besar(); });
+  tema(); besar();
 })();
 </script>
 </body>

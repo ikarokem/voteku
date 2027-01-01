@@ -318,6 +318,40 @@
       </section>
 
       <!-- DPT -->
+      <section id="p-pendaftaran" data-judul="Pendaftaran" hidden aria-labelledby="h-pendaftaran">
+        <h2 id="h-pendaftaran" tabindex="-1">Pendaftaran mandiri</h2>
+        <p class="bantu">Warga dapat mendaftar sendiri lewat menu "DPT". Pendaftar masuk antrean dan belum berhak memilih sampai Anda menyetujuinya setelah mencocokkan dengan KK asli.</p>
+        <div class="kartu">
+          <label style="display:flex;gap:12px;align-items:flex-start;margin:0;cursor:pointer">
+            <input type="checkbox" id="daftar-buka" style="width:28px;height:28px;flex:none;accent-color:#12633f" aria-describedby="bantu-daftar-buka">
+            <span>Buka pendaftaran mandiri untuk warga
+              <span class="bantu" id="bantu-daftar-buka" style="display:block;margin:4px 0 0">Otomatis tertutup begitu pemungutan dimulai. Penyetujuan ke DPT juga dikunci selama pemungutan.</span>
+            </span>
+          </label>
+        </div>
+        <div class="petak" id="petak-daftar"></div>
+        <div class="kartu">
+          <h3 style="margin-top:0">Antrean menunggu verifikasi</h3>
+          <p class="kunci" id="kunci-daftar" hidden>Penyetujuan dikunci selama pemungutan berlangsung.</p>
+          <div class="gulir"><table><caption class="sr-saja">Antrean pendaftaran</caption>
+            <thead><tr><th scope="col"><input type="checkbox" id="daftar-semua" aria-label="Pilih semua pendaftar"></th><th scope="col">Unit</th><th scope="col">Nama</th><th scope="col">WhatsApp</th><th scope="col">Masuk</th></tr></thead>
+            <tbody id="tb-daftar"></tbody></table></div>
+          <label for="daftar-catatan">Alasan penolakan (wajib bila menolak)</label>
+          <input type="text" id="daftar-catatan" maxlength="120">
+          <p class="galat" id="galat-daftar-admin" role="alert" hidden></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="tombol" id="btn-daftar-setuju">Setujui yang dipilih</button>
+            <button type="button" class="tombol sekunder" id="btn-daftar-tolak">Tolak yang dipilih</button>
+          </div>
+        </div>
+        <div class="kartu">
+          <h3 style="margin-top:0">Riwayat keputusan</h3>
+          <div class="gulir"><table><caption class="sr-saja">Riwayat keputusan pendaftaran</caption>
+            <thead><tr><th scope="col">Unit</th><th scope="col">Nama</th><th scope="col">Keputusan</th><th scope="col">Catatan</th></tr></thead>
+            <tbody id="tb-daftar-riwayat"></tbody></table></div>
+        </div>
+      </section>
+
       <section id="p-dpt" data-judul="DPT" hidden aria-labelledby="h-dpt">
         <h2 id="h-dpt" tabindex="-1">Daftar pemilih (DPT)</h2>
         <p class="bantu">Semua nomor unit terdaftar berhak memilih, satu suara per KK, setelah data KK diverifikasi panitia.</p>
@@ -638,7 +672,7 @@ $("form-masuk").addEventListener("submit", function (e) {
 $("btn-keluar").addEventListener("click", function () { keluarPaksa("Anda sudah keluar."); });
 
 /* ------------------------------- Menu --------------------------------- */
-var PANEL = [["ringkasan","Ringkasan"],["pengaturan","Pengaturan"],["jadwal","Jadwal"],["kandidat","Kandidat"],["dpt","DPT"],["penyerahan","Penyerahan Voucher"],["keamanan","Ganti Password"],["log","Log Audit"]];
+var PANEL = [["ringkasan","Ringkasan"],["pengaturan","Pengaturan"],["jadwal","Jadwal"],["kandidat","Kandidat"],["dpt","DPT"],["pendaftaran","Pendaftaran"],["penyerahan","Penyerahan Voucher"],["keamanan","Ganti Password"],["log","Log Audit"]];
 function bangunMenu() {
   var ul = $("menu"); ul.innerHTML = "";
   PANEL.forEach(function (p) {
@@ -657,7 +691,7 @@ function tampilPanel(nama, fokus) {
   }
   $("pesan").hidden = true;
   segarkan();
-  if (["ringkasan", "dpt", "penyerahan", "log"].indexOf(nama) >= 0) muat(function () { if (state.panelAktif === nama) segarkan(); });
+  if (["ringkasan", "dpt", "pendaftaran", "penyerahan", "log"].indexOf(nama) >= 0) muat(function () { if (state.panelAktif === nama) segarkan(); });
   if (fokus) $("h-" + nama).focus();
   window.scrollTo(0, 0);
 }
@@ -671,6 +705,7 @@ function segarkan() {
   if (n === "jadwal") isiJadwal();
   if (n === "kandidat") renderKandidat();
   if (n === "dpt") renderDpt();
+  if (n === "pendaftaran") renderDaftar();
   if (n === "penyerahan") renderPenyerahan();
   if (n === "log") renderLog();
 }
@@ -1217,6 +1252,47 @@ $("form-sementara").addEventListener("submit", function (e) {
     else gagal(h, g);
   });
 });
+
+/* ---- Pendaftaran mandiri ---- */
+var _petakan1 = petakan;
+petakan = function (d) { _petakan1(d); state.daftarBuka = !!d.daftarBuka; state.pendaftaran = d.pendaftaran || []; };
+function renderDaftar() {
+  var antre = state.pendaftaran.filter(function (p) { return p.status === "menunggu"; });
+  var kunci = terkunci();
+  $("daftar-buka").checked = !!state.daftarBuka;
+  $("kunci-daftar").hidden = !kunci;
+  $("petak-daftar").innerHTML = tile(antre.length, "Menunggu") + tile(state.pendaftaran.filter(function (p) { return p.status === "disetujui"; }).length, "Disetujui") + tile(state.pendaftaran.filter(function (p) { return p.status === "ditolak"; }).length, "Ditolak");
+  $("tb-daftar").innerHTML = antre.map(function (p) {
+    return "<tr><td><input type='checkbox' class='pilih-daftar' value='" + esc(p.id) + "' aria-label='Pilih unit " + esc(p.unit) + "'></td><td>" + esc(p.unit) + "</td><td>" + esc(p.nama) + "</td><td>" + (p.wa ? "Ada" : "Tidak ada") + "</td><td>" + esc(String(p.waktu).slice(0, 16).replace("T", " ")) + "</td></tr>";
+  }).join("") || "<tr><td colspan='5'>Tidak ada antrean.</td></tr>";
+  $("daftar-semua").checked = false;
+  $("tb-daftar-riwayat").innerHTML = state.pendaftaran.filter(function (p) { return p.status !== "menunggu"; }).map(function (p) {
+    return "<tr><td>" + esc(p.unit) + "</td><td>" + esc(p.nama) + "</td><td>" + (p.status === "disetujui" ? "Disetujui" : "Ditolak") + "</td><td>" + esc(p.catatan || "") + "</td></tr>";
+  }).join("") || "<tr><td colspan='4'>Belum ada keputusan.</td></tr>";
+}
+$("daftar-buka").addEventListener("change", function () {
+  var cb = this, nilai = cb.checked;
+  rpc("adminSimpanDaftar", [nilai], function (h) {
+    if (h.ok) selesaiAksi(nilai ? "Pendaftaran mandiri dibuka untuk warga." : "Pendaftaran mandiri ditutup.");
+    else { cb.checked = !nilai; gagal(h); }
+  });
+});
+$("daftar-semua").addEventListener("change", function () {
+  var on = this.checked; [].forEach.call(document.querySelectorAll(".pilih-daftar"), function (c) { c.checked = on; });
+});
+function tinjauDaftar(putusan) {
+  var g = $("galat-daftar-admin"); g.hidden = true;
+  var ids = [].map.call(document.querySelectorAll(".pilih-daftar:checked"), function (c) { return c.value; });
+  if (!ids.length) { g.textContent = "Centang dulu pendaftar yang akan diproses."; g.hidden = false; return; }
+  var cat = $("daftar-catatan").value.trim();
+  if (putusan === "tolak" && !cat) { g.textContent = "Isi alasan penolakan."; g.hidden = false; $("daftar-catatan").focus(); return; }
+  rpc("adminTinjauDaftar", [ids, putusan, cat], function (h) {
+    if (h.ok) { $("daftar-catatan").value = ""; selesaiAksi(putusan === "setujui" ? h.ditambah + " unit masuk DPT." + (h.lewati.length ? " " + h.lewati.length + " dilewati." : "") : h.diproses + " pendaftaran ditolak."); }
+    else gagal(h, g);
+  });
+}
+$("btn-daftar-setuju").addEventListener("click", function () { tinjauDaftar("setujui"); });
+$("btn-daftar-tolak").addEventListener("click", function () { tinjauDaftar("tolak"); });
 </script>
 </body>
 </html>

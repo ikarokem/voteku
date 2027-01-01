@@ -13,10 +13,8 @@
     --hijau-200:#bfe8cf; --hijau-100:#dff5e6; --lime:#c9f26b;
     --latar:#f4faf3; --kartu:#fff; --teks:#10231a; --teks-lembut:#3f5a4c; --garis:#b7cfc0; --titik:rgba(18,99,63,.14);
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --latar:#0c1812; --kartu:#13261c; --teks:#eaf6ee; --teks-lembut:#a9c5b4; --garis:#2f5340;
+  :root[data-tema="gelap"] { --latar:#0c1812; --kartu:#13261c; --teks:#eaf6ee; --teks-lembut:#a9c5b4; --garis:#2f5340;
       --hijau-100:#17402b; --hijau-200:#1f5a3c; --titik:rgba(201,242,107,.10); }
-  }
   * { box-sizing:border-box; }
   html.besar { font-size:125%; }
   body { margin:0; font-family:"Inter","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:1.125rem; line-height:1.6;
@@ -32,9 +30,9 @@
   header.kop { padding-top:18px; }
   .kop-baris { display:flex; align-items:center; gap:12px; }
   .logo { width:56px; height:56px; flex:none; border-radius:50%; object-fit:contain; background:var(--kartu); border:2px solid var(--garis); }
-  .logo-kosong { width:56px; height:56px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--hijau-100); color:var(--hijau-700); border:2px dashed var(--hijau-600); font-weight:700; font-size:.75rem; }
+  .logo-kosong { width:56px; height:56px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--hijau-100); color:var(--hijau-700); border:2px dashed var(--hijau-600); font-weight:700; font-size:0.830rem; }
   .kop-teks p { margin:0; line-height:1.25; }
-  .kop-teks .prov { font-weight:800; text-transform:uppercase; font-size:.95rem; letter-spacing:.02em; }
+  .kop-teks .prov { font-weight:800; text-transform:uppercase; font-size:1.000rem; letter-spacing:.02em; }
   .kop-teks .kel { font-size:1rem; color:var(--teks-lembut); font-weight:600; }
   .judul-bar { margin-top:16px; background:linear-gradient(135deg,var(--hijau-600),var(--hijau-800)); color:#fff; border-radius:28px; padding:22px 22px 24px; }
   .judul-bar .kecil { margin:0; color:#e8f8ee; font-size:1rem; }
@@ -61,10 +59,10 @@
   .calon-atas { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
   .foto { width:152px; height:152px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--hijau-100); color:var(--hijau-700); font-weight:800; font-size:3.2rem; border:4px solid var(--hijau-600); overflow:hidden; }
   .foto img { width:100%; height:100%; object-fit:cover; }
-  @media (prefers-color-scheme: dark) { .foto { color:var(--lime); } }
+  :root[data-tema="gelap"] .foto { color:var(--lime); }
   .calon-atas h2 { margin:0; font-size:1.6rem; line-height:1.2; }
-  .calon-atas .no { margin:0 0 4px; font-weight:800; color:var(--hijau-700); letter-spacing:.04em; text-transform:uppercase; font-size:.95rem; }
-  @media (prefers-color-scheme: dark) { .calon-atas .no { color:var(--lime); } }
+  .calon-atas .no { margin:0 0 4px; font-weight:800; color:var(--hijau-700); letter-spacing:.04em; text-transform:uppercase; font-size:1.000rem; }
+  :root[data-tema="gelap"] .calon-atas .no { color:var(--lime); }
   .calon-atas .tag { margin:6px 0 0; color:var(--teks-lembut); font-weight:600; }
   article h3 { font-size:1.2rem; margin:20px 0 6px; }
   article p { margin:6px 0; }
@@ -90,7 +88,7 @@
 
   .kosong { margin-top:22px; padding:22px; border:2px dashed var(--hijau-600); border-radius:22px; background:var(--kartu); font-weight:600; }
 
-  footer { margin-top:auto; background:var(--hijau-800); color:#cfe9da; text-align:center; padding:18px 16px; font-size:.95rem; }
+  footer { margin-top:auto; background:var(--hijau-800); color:#cfe9da; text-align:center; padding:18px 16px; font-size:1.000rem; }
 
   @media print {
     body { background:#fff; color:#000; }
@@ -99,7 +97,7 @@
   }
 
   nav.menu-utama { margin-top: 14px; }
-  nav.menu-utama ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  nav.menu-utama ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
   nav.menu-utama a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--garis, #b7cfc0); background: var(--kartu, #fff); color: var(--teks, #10231a); font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; }
   nav.menu-utama .ikon { font-size: 1.15rem; line-height: 1; }
   nav.menu-utama a:hover { border-color: var(--hijau-600, #167a4b); }
@@ -111,42 +109,63 @@
     nav.menu-utama a { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; }
   }
 
-  .alat { display: grid !important; grid-template-columns: repeat(var(--kol, 4), 1fr); gap: 8px; margin-top: 14px; }
-  .alat.alat-warga { margin: 12px auto 0; }
-  .btn-alat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 6px 4px; border-radius: 16px; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 700; font-size: .875rem; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; }
-  .btn-alat .ikon { font-size: 1.15rem; line-height: 1; }
-  .btn-alat:hover { border-color: var(--hijau-600, #167a4b); }
-  .btn-alat[aria-pressed="true"] { background: var(--hijau-700, #12633f); color: #fff; }
-  .btn-alat[disabled] { opacity: .5; cursor: not-allowed; }
-  html.besar { font-size: 125%; }
-  .btn-alat .p { display: none; }
-  @media (min-width: 640px) { .btn-alat .p { display: inline; } .btn-alat { flex-direction: row; gap: 8px; min-height: 48px; font-size: 1rem; } }
+  html { font-size: 106.25%; scroll-padding-top: 120px; }
+  html.besar { font-size: 128%; }
+  .bar-tetap { position: sticky; top: 0; z-index: 30; background: var(--latar, #f4faf3); border-bottom: 2px solid var(--garis, #b7cfc0); padding: 6px 0 8px; box-shadow: 0 2px 8px rgba(0,0,0,.10); }
+  .bar-tetap .kop-baris { display: flex; align-items: center; gap: 10px; }
+  .bar-tetap .logo, .bar-tetap .logo-kosong { width: 44px; height: 44px; flex: none; }
+  .bar-tetap .logo-kosong { font-size: .62rem; }
+  .bar-tetap .kop-teks { flex: 1; min-width: 0; text-align: left; }
+  .bar-tetap .kop-teks .prov { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; }
+  .bar-tetap .kop-teks .kel { margin: 1px 0 0; font-size: 13px; line-height: 1.2; font-weight: 600; color: var(--teks-lembut, #3f5a4c); }
+  .ikon-alat { display: flex; gap: 6px; flex: none; }
+  .ikon-bar { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 800; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+  .ikon-bar:hover { border-color: var(--hijau-600, #167a4b); }
+  .ikon-bar[aria-pressed="true"] { background: var(--hijau-700, #12633f); color: #fff; }
+  .ikon-bar:focus-visible { outline: 4px solid var(--lime, #c9f26b); outline-offset: 2px; box-shadow: 0 0 0 2px var(--hijau-900, #0b3d2a); }
+  .bar-tetap nav.menu-utama { margin-top: 6px; }
+  .bar-tetap nav.menu-utama ul { gap: 6px; }
+  .bar-tetap nav.menu-utama a { min-height: 44px; padding: 2px; border-radius: 14px; font-size: .72rem; gap: 0; letter-spacing: -.01em; }
+  .bar-tetap nav.menu-utama .ikon { font-size: 1.05rem; }
+  @media (min-width: 640px) { .bar-tetap nav.menu-utama a { min-height: 44px; font-size: 1rem; } .bar-tetap .kop-teks .prov { font-size: 14px; } .bar-tetap .kop-teks .kel { font-size: 15px; } }
+  .calon-alat { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+  .btn-cetak-calon { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--hijau-700, #12633f); background: transparent; color: var(--teks, #10231a); font: inherit; font-weight: 700; cursor: pointer; }
+  .btn-cetak-calon:hover { border-color: var(--hijau-600, #167a4b); }
+  @media print { .bar-tetap { display: none !important; } body.cetak-satu article.calon:not(.pilih-cetak), body.cetak-satu nav.loncat, body.cetak-satu .bandingkan { display: none !important; } }
 </style>
+<script>try{var _r=document.documentElement,_t=localStorage.getItem("voteku_tema");if(!_t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)_t="gelap";_r.setAttribute("data-tema",_t==="gelap"?"gelap":"terang");if(localStorage.getItem("voteku_besar")==="1")_r.classList.add("besar");}catch(e){document.documentElement.setAttribute("data-tema","terang");}</script>
 </head>
 <body>
 <a class="lompat" href="#isi">Lompat ke daftar calon</a>
 
+<div class="bar-tetap tak-cetak" id="bar-tetap">
+<div class="bungkus">
+<div class="kop-baris">
+<div id="logo-slot"></div>
+<div class="kop-teks"><p class="prov" id="t-prov"></p><p class="kel" id="t-kel"></p></div>
+<div class="ikon-alat" role="group" aria-label="Tampilan">
+<button type="button" class="ikon-bar" id="btn-tema" aria-pressed="false" aria-label="Ganti ke mode gelap"><span id="ikon-tema" aria-hidden="true">&#127769;</span></button>
+<button type="button" class="ikon-bar" id="btn-besar" aria-pressed="false" aria-label="Perbesar huruf"><span id="ikon-besar" aria-hidden="true">A+</span></button>
+</div>
+</div>
+<nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div><ul>
+<li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
+<li><a data-m="kandidat" href="#" aria-label="Calon RT"><span class="ikon" aria-hidden="true">&#128100;</span><span>Calon RT</span></a></li>
+<li><a data-m="daftar" href="#" aria-label="Daftar DPT"><span class="ikon" aria-hidden="true">&#128221;</span><span>DPT</span></a></li>
+<li><a data-m="voting" href="#" aria-label="Voting"><span class="ikon" aria-hidden="true">&#9745;</span><span>Voting</span></a></li>
+<li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
+</ul></div></nav></div>
+</div>
 <header class="kop">
   <div class="bungkus">
-    <div class="kop-baris">
-      <div id="logo-slot"></div>
-      <div class="kop-teks"><p class="prov" id="t-prov"></p><p class="kel" id="t-kel"></p></div>
-    </div>
+    
     <div class="judul-bar">
       <p class="kecil" id="t-judul"></p>
       <h1><span class="hm">Calon</span> RT</h1>
       <p class="pem">Pelajari calon dan visi misinya, kapan saja, sebelum Anda yakin untuk memilih.</p>
     </div>
-    <div class="alat tak-cetak" style="--kol:3" role="group" aria-label="Alat bantu"><a class="btn-alat" id="tautan-beranda" href="#" aria-label="Kembali ke beranda"><span class="ikon" aria-hidden="true">&#8592;</span><span class="t">Beranda</span></a><button type="button" class="btn-alat" id="btn-besar" aria-pressed="false" aria-label="Huruf lebih besar"><span class="ikon" aria-hidden="true">Aa</span><span class="t"><span class="p">Huruf </span>besar</span></button><button type="button" class="btn-alat" id="btn-cetak" aria-label="Cetak halaman ini"><span class="ikon" aria-hidden="true">&#128424;</span><span class="t">Cetak</span></button></div>
   </div>
 </header>
-<nav class="menu-utama" id="menu-utama" aria-label="Menu utama"><div class="bungkus"><ul>
-<li><a data-m="beranda" href="#" aria-label="Beranda"><span class="ikon" aria-hidden="true">&#127968;</span><span>Beranda</span></a></li>
-<li><a data-m="kandidat" href="#" aria-label="Calon RT"><span class="ikon" aria-hidden="true">&#128100;</span><span>Calon RT</span></a></li>
-<li><a data-m="voting" href="#" aria-label="Voting"><span class="ikon" aria-hidden="true">&#9745;</span><span>Voting</span></a></li>
-<li><a data-m="hasil" href="#" aria-label="Hasil pemilihan"><span class="ikon" aria-hidden="true">&#128202;</span><span>Hasil</span></a></li>
-</ul></div></nav>
-
 
 <main id="isi" class="bungkus">
   <p id="sedang-muat" role="status" hidden></p>
@@ -286,7 +305,6 @@ function render() {
   $("t-kel").textContent = c.kelurahan + (c.rusun ? " • " + c.rusun : "");
   $("t-judul").textContent = c.judulPemilihan;
   $("t-footer").textContent = c.teksFooter;
-  $("tautan-beranda").href = c.urlBeranda; $("tautan-beranda").target = "_top";
 
   $("belum-tayang").hidden = !!c.tayang;
   $("isi-calon").hidden = !c.tayang;
@@ -301,6 +319,17 @@ function render() {
     li.appendChild(a); loncat.appendChild(li);
 
     var art = el("article", "calon"); art.id = "calon-" + k.no; art.setAttribute("aria-labelledby", "jdl-" + k.no);
+    var ca = el("div", "calon-alat tak-cetak");
+    var bc = el("button", "btn-cetak-calon"); bc.type = "button";
+    bc.setAttribute("aria-label", "Cetak profil calon nomor " + k.no + ", " + k.nama);
+    bc.innerHTML = '<span aria-hidden="true">&#128424;</span><span>Cetak</span>';
+    bc.addEventListener("click", function () {
+      document.body.classList.add("cetak-satu"); art.classList.add("pilih-cetak");
+      var bersih = function () { document.body.classList.remove("cetak-satu"); art.classList.remove("pilih-cetak"); window.removeEventListener("afterprint", bersih); };
+      window.addEventListener("afterprint", bersih);
+      window.print();
+    });
+    ca.appendChild(bc); art.appendChild(ca);
     var atas = el("div", "calon-atas");
     var foto = el("div", "foto", String(k.no)); foto.setAttribute("aria-hidden", "true");
     if (k.fotoUrl) {
@@ -346,12 +375,6 @@ function render() {
   isi.appendChild(rMisi);
 }
 
-$("btn-besar").addEventListener("click", function () {
-  var on = document.documentElement.classList.toggle("besar");
-  this.setAttribute("aria-pressed", String(on));
-  this.querySelector(".t").innerHTML = on ? '<span class="p">Huruf </span>biasa' : '<span class="p">Huruf </span>besar';
-});
-$("btn-cetak").addEventListener("click", function () { window.print(); });
 
 /* Pintu masuk perubahan dari admin. */
 function terapkanPengaturan(p) {
@@ -375,13 +398,31 @@ if (ADA_GAS) { CONFIG.kandidat = []; CONFIG.tayang = false; $("belum-tayang").hi
 var HALAMAN_INI = "kandidat";
 (function () {
   var m = document.getElementById("menu-utama"); if (!m) return;
-  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], voting: ["?halaman=voting", "index.html?halaman=voting"], hasil: ["?halaman=hasil", "hasil.html"] };
+  var peta = { beranda: ["", "index.html"], kandidat: ["?halaman=kandidat", "kandidat.html"], daftar: ["?halaman=daftar", "index.html?halaman=daftar"], voting: ["?halaman=voting", "index.html?halaman=voting"], hasil: ["?halaman=hasil", "hasil.html"] };
   var ini = HALAMAN_INI;
   [].forEach.call(m.querySelectorAll("a"), function (a) {
     var k = a.getAttribute("data-m");
     a.href = BASE ? BASE + peta[k][0] : peta[k][1]; a.target = "_top";
     if (k === ini) a.setAttribute("aria-current", "page");
   });
+})();
+
+(function () {
+  var root = document.documentElement, bt = document.getElementById("btn-tema"), bb = document.getElementById("btn-besar");
+  function simpan(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function tema() {
+    var g = root.getAttribute("data-tema") === "gelap";
+    bt.setAttribute("aria-pressed", String(g)); bt.setAttribute("aria-label", g ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+    document.getElementById("ikon-tema").innerHTML = g ? "&#9728;&#65039;" : "&#127769;";
+  }
+  function besar() {
+    var b = root.classList.contains("besar");
+    bb.setAttribute("aria-pressed", String(b)); bb.setAttribute("aria-label", b ? "Perkecil huruf" : "Perbesar huruf");
+    document.getElementById("ikon-besar").textContent = b ? "A\u2212" : "A+";
+  }
+  bt.addEventListener("click", function () { var g = root.getAttribute("data-tema") !== "gelap"; root.setAttribute("data-tema", g ? "gelap" : "terang"); simpan("voteku_tema", g ? "gelap" : "terang"); tema(); });
+  bb.addEventListener("click", function () { var b = root.classList.toggle("besar"); simpan("voteku_besar", b ? "1" : "0"); besar(); });
+  tema(); besar();
 })();
 </script>
 </body>
