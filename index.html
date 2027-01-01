@@ -481,7 +481,7 @@
         <li>Pilihan Anda <strong>rahasia</strong>. Tidak ada yang dapat melihat pilihan Anda.</li>
         <li>Setelah suara dikirim, <strong>tidak dapat diubah</strong>.</li>
         <li>Anda dapat memilih <strong>Suara Kosong</strong> bila tidak memilih siapa pun.</li>
-        <li>Setiap calon dapat didengarkan visi dan misinya sebelum Anda memilih.</li>
+        <li>Pelajari visi dan misi calon lebih dulu di menu Calon RT sebelum Anda memilih.</li>
       </ul>
     </div>
     <button type="button" class="tombol" id="btn-mulai">Saya Mengerti, Lanjut</button>
@@ -882,21 +882,10 @@ function buatCalon() {
     var nm = document.createElement("span"); nm.className = "nama";
     nm.innerHTML = "<span class='sr-saja'>Nomor " + k.no + ", </span>";
     nm.appendChild(document.createTextNode(k.nama));
-    var kecil = document.createElement("small"); kecil.textContent = "Nomor " + k.no + (k.tagline ? " • " + k.tagline : ""); nm.appendChild(kecil);
+    var kecil = document.createElement("small"); kecil.textContent = "Nomor urut " + k.no; kecil.setAttribute("aria-hidden", "true"); nm.appendChild(kecil);
     var tanda = document.createElement("span"); tanda.className = "tanda-dipilih"; tanda.setAttribute("aria-hidden", "true"); tanda.textContent = "✓ Dipilih";
     lbl.appendChild(r); lbl.appendChild(foto); lbl.appendChild(nm); lbl.appendChild(tanda); el.appendChild(lbl);
-    var aksi = document.createElement("div"); aksi.className = "aksi-calon";
-    var det = document.createElement("details");
-    var sm = document.createElement("summary"); sm.textContent = "Baca visi dan misi " + k.nama;
-    var isi = document.createElement("div"); isi.className = "isi"; isi.textContent = teksVisiMisi(k);
-    det.appendChild(sm); det.appendChild(isi); aksi.appendChild(det);
-    if ("speechSynthesis" in window) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "btn-kecil";
-      b.textContent = "Dengarkan visi dan misi"; b.setAttribute("aria-label", "Dengarkan visi dan misi " + k.nama);
-      b.addEventListener("click", function () { dengarkan("Nomor " + k.no + ", " + k.nama + ". " + teksVisiMisi(k).replace(/\n/g, ". ")); });
-      aksi.appendChild(b);
-    }
-    el.appendChild(aksi); w.appendChild(el);
+    w.appendChild(el);
   });
   var kosong = document.createElement("div"); kosong.className = "calon kosong"; kosong.id = "calon-0";
   var lb = document.createElement("label"); lb.className = "pilih-baris"; lb.setAttribute("for", "r-0");
